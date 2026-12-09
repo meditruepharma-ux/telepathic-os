@@ -3,36 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Telepathic OS — Thought, Bio-Signal & Anticipatory Engine</title>
+  <meta name="color-scheme" content="dark" />
+  <title>Telepathic OS — Field, Bio-Signal & Anticipatory Engine</title>
   <style>
     :root {
       --bg: #070b14;
       --surface: #0f172a;
       --surface-2: #162038;
       --border: #1e293b;
-      --text: #f1f5f9;
+      --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
       --emerald: #10b981;
       --violet: #a855f7;
       --amber: #f59e0b;
       --rose: #f43f5e;
-      --glow: rgba(56, 189, 248, 0.18);
+      --glow: rgba(56, 189, 248, 0.16);
     }
 
     body.state-alpha {
       --accent: #10b981;
-      --glow: rgba(16, 185, 129, 0.22);
+      --glow: rgba(16, 185, 129, 0.20);
     }
 
     body.state-beta {
       --accent: #a855f7;
-      --glow: rgba(168, 85, 247, 0.25);
-    }
-
-    body.state-spike {
-      --accent: #f43f5e;
-      --glow: rgba(244, 63, 94, 0.25);
+      --glow: rgba(168, 85, 247, 0.22);
     }
 
     * {
@@ -41,44 +37,51 @@
       padding: 0;
     }
 
+    html, body {
+      background-color: #070b14;
+      color: #f8fafc;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at 50% 0%, var(--glow), var(--bg) 55%);
-      color: var(--text);
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 50% 0%, var(--glow), #070b14 380px);
       min-height: 100vh;
       line-height: 1.5;
-      transition: background 0.6s ease;
     }
 
     .container {
-      max-width: 1220px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 20px 16px 60px;
+      padding: 16px 14px 60px;
     }
 
     header {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 20px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
     }
 
     .pulse-orb {
-      width: 14px;
-      height: 14px;
+      width: 12px;
+      height: 12px;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 16px var(--accent);
+      box-shadow: 0 0 14px var(--accent);
+      flex-shrink: 0;
       animation: pulse 2s infinite;
     }
 
@@ -88,96 +91,44 @@
     }
 
     h1 {
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 700;
+      color: #f8fafc;
       letter-spacing: -0.02em;
     }
 
     .subtitle {
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       color: var(--muted);
     }
 
     .status-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .pill {
-      font-size: 0.75rem;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      display: flex;
-      align-items: center;
       gap: 6px;
     }
 
-    .pill strong {
-      color: var(--text);
-    }
-
-    /* Navigation Tabs */
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    @media (max-width: 760px) {
-      .tabs {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .tab-btn {
-      background: var(--surface);
+    .pill {
+      font-size: 0.72rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #070b14;
       border: 1px solid var(--border);
       color: var(--muted);
-      padding: 12px 14px;
-      border-radius: 12px;
-      cursor: pointer;
-      text-align: left;
-      transition: all 0.2s ease;
     }
 
-    .tab-btn:hover {
-      border-color: var(--accent);
-      color: var(--text);
-    }
-
-    .tab-btn.active {
-      background: var(--surface-2);
-      border-color: var(--accent);
-      color: var(--text);
-      box-shadow: 0 0 20px var(--glow);
-    }
-
-    .tab-title {
-      display: block;
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-
-    .tab-desc {
-      display: block;
-      font-size: 0.74rem;
-      color: var(--muted);
-      margin-top: 2px;
+    .pill strong {
+      color: #f8fafc;
     }
 
     /* Sixth Sense Top Ribbon */
     .sixth-sense-bar {
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(22, 32, 56, 0.95));
+      background: linear-gradient(135deg, #0f172a, #162038);
       border: 1px solid var(--border);
       border-left: 3px solid var(--accent);
       border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 20px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
     }
 
     .ss-header {
@@ -190,7 +141,7 @@
     }
 
     .ss-label {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--accent);
@@ -200,14 +151,14 @@
     .ss-cards {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 10px;
+      gap: 8px;
     }
 
     .ss-card {
-      background: rgba(7, 11, 20, 0.7);
+      background: #070b14;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       cursor: pointer;
       transition: transform 0.15s ease, border-color 0.2s ease;
       display: flex;
@@ -217,28 +168,79 @@
     }
 
     .ss-card:hover {
-      transform: translateY(-2px);
+      transform: translateY(-1px);
       border-color: var(--accent);
     }
 
     .ss-card-title {
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 600;
+      color: #f8fafc;
     }
 
     .ss-card-meta {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       color: var(--muted);
     }
 
     .confidence-badge {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 3px 7px;
       border-radius: 6px;
       background: rgba(56, 189, 248, 0.14);
       color: var(--accent);
       white-space: nowrap;
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 760px) {
+      .tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px 12px;
+      border-radius: 11px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: #f8fafc;
+    }
+
+    .tab-btn.active {
+      background: var(--surface-2);
+      border-color: var(--accent);
+      color: #f8fafc;
+      box-shadow: 0 0 18px var(--glow);
+    }
+
+    .tab-title {
+      display: block;
+      font-weight: 600;
+      font-size: 0.86rem;
+    }
+
+    .tab-desc {
+      display: block;
+      font-size: 0.71rem;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
     /* Panels */
@@ -253,27 +255,27 @@
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 16px;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
     }
 
     .card h2 {
-      font-size: 1.05rem;
-      margin-bottom: 6px;
+      font-size: 1rem;
+      margin-bottom: 4px;
+      color: #f8fafc;
     }
 
     .card p.lead {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--muted);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    /* Thought Stream Input */
     .thought-box {
       display: flex;
-      gap: 10px;
-      margin-bottom: 12px;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
     @media (max-width: 640px) {
@@ -284,12 +286,12 @@
 
     input[type="text"], select {
       width: 100%;
-      background: var(--bg);
+      background: #070b14;
       border: 1px solid var(--border);
-      color: var(--text);
-      padding: 13px 15px;
-      border-radius: 12px;
-      font-size: 0.95rem;
+      color: #f8fafc;
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 0.9rem;
       outline: none;
     }
 
@@ -301,41 +303,33 @@
       background: var(--accent);
       color: #041019;
       border: none;
-      padding: 11px 16px;
-      border-radius: 10px;
+      padding: 10px 14px;
+      border-radius: 9px;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
+      text-decoration: none;
       white-space: nowrap;
       transition: opacity 0.2s ease, transform 0.1s ease;
     }
 
-    .btn:hover {
-      opacity: 0.92;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
+    .btn:hover { opacity: 0.92; }
+    .btn:active { transform: scale(0.98); }
 
     .btn-outline {
-      background: transparent;
+      background: #070b14;
       border: 1px solid var(--border);
-      color: var(--text);
+      color: #f8fafc;
     }
 
-    .btn-outline:hover {
-      border-color: var(--accent);
-    }
-
+    .btn-outline:hover { border-color: var(--accent); }
     .btn-emerald { background: var(--emerald); color: #03150e; }
     .btn-violet { background: var(--violet); color: #fff; }
     .btn-rose { background: var(--rose); color: #fff; }
-    .btn-amber { background: var(--amber); color: #1a1002; }
 
     .btn.recording {
       background: var(--rose);
@@ -347,12 +341,12 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .chip {
-      font-size: 0.76rem;
-      background: var(--bg);
+      font-size: 0.74rem;
+      background: #070b14;
       border: 1px solid var(--border);
       color: var(--muted);
       padding: 5px 10px;
@@ -362,114 +356,105 @@
 
     .chip:hover {
       border-color: var(--accent);
-      color: var(--text);
+      color: #f8fafc;
     }
 
-    /* Live Instant Action Preview */
     .intent-preview {
-      background: var(--bg);
+      background: #070b14;
       border: 1px dashed var(--accent);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 16px;
+      border-radius: 11px;
+      padding: 12px;
+      margin-bottom: 14px;
     }
 
     .intent-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
     .intent-field {
       background: var(--surface);
       padding: 8px 10px;
       border-radius: 8px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
     }
 
     .intent-field span {
       display: block;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--muted);
       text-transform: uppercase;
     }
 
-    .action-row {
+    .action-row, .controls-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      align-items: center;
     }
 
-    /* Task Log */
     .task-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .task-item {
-      background: var(--bg);
+      background: #070b14;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
+      border-radius: 10px;
+      padding: 10px 12px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
-    /* Canvas Visualizers */
     canvas {
       width: 100%;
-      height: 240px;
+      height: 220px;
       background: #040811;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 11px;
       display: block;
-      margin: 14px 0;
+      margin: 12px 0;
     }
 
     .metrics-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .metric-box {
-      background: var(--bg);
+      background: #070b14;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
+      border-radius: 9px;
+      padding: 10px;
     }
 
     .metric-box .label {
-      font-size: 0.72rem;
+      font-size: 0.69rem;
       color: var(--muted);
       text-transform: uppercase;
     }
 
     .metric-box .val {
-      font-size: 1.3rem;
+      font-size: 1.15rem;
       font-weight: 700;
       margin-top: 2px;
       color: var(--accent);
-    }
-
-    .controls-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
     }
 
     .slider-wrap {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      margin: 14px 0;
+      margin: 12px 0;
     }
 
     input[type="range"] {
@@ -479,15 +464,15 @@
 
     .toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
+      bottom: 18px;
+      right: 18px;
       background: var(--surface-2);
       border: 1px solid var(--accent);
-      color: var(--text);
-      padding: 12px 16px;
+      color: #f8fafc;
+      padding: 10px 14px;
       border-radius: 10px;
-      font-size: 0.85rem;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      font-size: 0.82rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
       opacity: 0;
       pointer-events: none;
       transform: translateY(10px);
@@ -508,13 +493,13 @@
         <div class="pulse-orb"></div>
         <div>
           <h1>Telepathic OS</h1>
-          <div class="subtitle">Zero-Friction Intent • Plant Bio-Feedback • Brainwave BCI • Sixth Sense</div>
+          <div class="subtitle">Field Intent • Plant Polygraph • Brainwave BCI • Sixth Sense</div>
         </div>
       </div>
       <div class="status-pills">
         <div class="pill">Clock: <strong id="liveClock">--:--</strong></div>
-        <div class="pill">Plant Sensor: <strong id="plantStatus">Simulator Ready</strong></div>
-        <div class="pill">EEG Link: <strong id="eegStatus">Simulator Ready</strong></div>
+        <div class="pill">Plant: <strong id="plantStatus">Simulator Ready</strong></div>
+        <div class="pill">EEG: <strong id="eegStatus">Simulator Ready</strong></div>
       </div>
     </header>
 
@@ -523,13 +508,15 @@
       <div class="ss-header">
         <span class="ss-label">Sixth Sense — Predicted Next Actions for Right Now</span>
         <div class="controls-bar">
-          <select id="timeSimulator" style="padding: 5px 10px; font-size: 0.78rem; width: auto;">
+          <select id="timeSimulator" style="padding: 5px 9px; font-size: 0.76rem; width: auto;">
             <option value="live">Context: Current Real Time</option>
-            <option value="9">Simulate: 09:00 AM (Morning Field / Clinic Prep)</option>
-            <option value="14">Simulate: 02:00 PM (Afternoon Follow-Ups)</option>
-            <option value="20">Simulate: 08:00 PM (Evening Formulation & Review)</option>
+            <option value="9">09:30 AM (Morning Clinic & Route Prep)</option>
+            <option value="14">02:30 PM (Afternoon Chemist & Dispatch)</option>
+            <option value="17">05:30 PM (Vendor PI & Packaging Proofs)</option>
+            <option value="20">08:30 PM (Formulation & MRP Margin Audit)</option>
+            <option value="22">10:00 PM (Plant Bio-Feedback & Wind-Down)</option>
           </select>
-          <button class="btn btn-outline" style="padding: 5px 10px; font-size: 0.75rem;" onclick="switchTab('sixth-sense')">Configure Habits</button>
+          <button class="btn btn-outline" style="padding: 5px 9px; font-size: 0.73rem;" onclick="switchTab('sixth-sense')">Habits & Contacts</button>
         </div>
       </div>
       <div class="ss-cards" id="topPredictions"></div>
@@ -539,19 +526,19 @@
     <nav class="tabs">
       <button class="tab-btn active" data-tab="thought" onclick="switchTab('thought')">
         <span class="tab-title">1. Thought-to-Action</span>
-        <span class="tab-desc">Speak or type raw intent → instant execution</span>
+        <span class="tab-desc">Voice/text → WhatsApp, PTR/PTS, Calendar</span>
       </button>
       <button class="tab-btn" data-tab="plant" onclick="switchTab('plant')">
-        <span class="tab-title">2. Plant Polygraph & Synth</span>
-        <span class="tab-desc">Backster 1966 galvanic sensor + plant music</span>
+        <span class="tab-title">2. Plant Polygraph</span>
+        <span class="tab-desc">Backster 1966 galvanic leaf sensor + synth</span>
       </button>
       <button class="tab-btn" data-tab="eeg" onclick="switchTab('eeg')">
         <span class="tab-title">3. Brainwave BCI</span>
-        <span class="tab-desc">Alpha/Beta focus triggers & binaural audio</span>
+        <span class="tab-desc">Alpha/Beta focus lock & binaural audio</span>
       </button>
       <button class="tab-btn" data-tab="sixth-sense" onclick="switchTab('sixth-sense')">
-        <span class="tab-title">4. Sixth Sense Engine</span>
-        <span class="tab-desc">Behavioral weights & backup/restore</span>
+        <span class="tab-title">4. Habits & Contacts</span>
+        <span class="tab-desc">Save frequent contacts & daily schedule</span>
       </button>
     </nav>
 
@@ -559,37 +546,37 @@
     <section id="panel-thought" class="panel active">
       <div class="card">
         <h2>Zero-Friction Thought Stream</h2>
-        <p class="lead">Speak or type a single unformatted thought. No dropdowns or forms—entities, schedules, WhatsApp links, and calendar files generate instantaneously as you think.</p>
+        <p class="lead">Speak or type in English or Hinglish. Automatically matches saved contacts, computes MRP/PTR/PTS margins, drafts WhatsApp messages, and builds calendar reminders.</p>
 
         <div class="thought-box">
-          <input type="text" id="thoughtInput" placeholder="e.g., Remind me tomorrow at 11:30 am to call Dr. Sharma 9876543210 and send updated price list" oninput="parseThoughtLive()" onkeydown="if(event.key==='Enter') commitThought()" />
+          <input type="text" id="thoughtInput" placeholder="e.g., PTR PTS on 450 MRP or Kal subah 11 baje call Dr. Gurram" oninput="parseThoughtLive()" onkeydown="if(event.key==='Enter') commitThought()" />
           <button class="btn btn-outline" id="micBtn" onclick="toggleVoice()">Mic Speak</button>
           <button class="btn" onclick="commitThought()">Execute & Log</button>
         </div>
 
         <div class="example-chips">
-          <span class="chip" onclick="useExample('Remind me tomorrow at 11 am to call Dr. Sharma 9876543210 and send the updated catalog')">"Remind me tomorrow at 11 am to call Dr. Sharma..."</span>
-          <span class="chip" onclick="useExample('WhatsApp Mehta Distributors that batch dispatch is confirmed for today at 5 pm')">"WhatsApp Mehta Distributors that batch dispatch..."</span>
-          <span class="chip" onclick="useExample('Calculate 28 percent margin on 450 MRP')">"Calculate 28 percent margin on 450 MRP"</span>
-          <span class="chip" onclick="useExample('Schedule formulation review meeting Friday at 4:30 pm')">"Schedule formulation review meeting Friday at 4:30 pm"</span>
+          <span class="chip" onclick="useExample('PTR PTS on 450 MRP')">"PTR PTS on 450 MRP"</span>
+          <span class="chip" onclick="useExample('Kal subah 11 baje call Dr. Gurram and send clinical update')">"Kal subah 11 baje call Dr. Gurram..."</span>
+          <span class="chip" onclick="useExample('WhatsApp Payal to check blister foil and monocarton proof today at 5 pm')">"WhatsApp Payal to check packaging proof..."</span>
+          <span class="chip" onclick="useExample('Calculate 28 percent margin on 520 MRP')">"Calculate 28 percent margin on 520 MRP"</span>
         </div>
 
         <!-- LIVE INSTANT INTENT PARSER -->
         <div class="intent-preview" id="intentPreview">
           <div class="intent-grid">
-            <div class="intent-field"><span>Detected Intent</span><strong id="pIntent">Waiting for thought...</strong></div>
-            <div class="intent-field"><span>Person / Entity</span><strong id="pEntity">—</strong></div>
-            <div class="intent-field"><span>Phone / Target</span><strong id="pPhone">—</strong></div>
-            <div class="intent-field"><span>Resolved Time</span><strong id="pTime">—</strong></div>
+            <div class="intent-field"><span>Detected Intent / Result</span><strong id="pIntent">Waiting for thought...</strong></div>
+            <div class="intent-field"><span>Matched Contact / Entity</span><strong id="pEntity">—</strong></div>
+            <div class="intent-field"><span>Phone Number</span><strong id="pPhone">—</strong></div>
+            <div class="intent-field"><span>Resolved Schedule</span><strong id="pTime">—</strong></div>
           </div>
           <div class="action-row" id="liveActionButtons"></div>
         </div>
 
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <h3 style="font-size:0.95rem;">Executed Thought Stream (<span id="taskCount">0</span>)</h3>
+          <h3 style="font-size:0.9rem;">Executed Thought Log (<span id="taskCount">0</span>)</h3>
           <div class="controls-bar">
-            <button class="btn btn-outline" style="padding:6px 10px; font-size:0.76rem;" onclick="exportData()">Export JSON</button>
-            <button class="btn btn-outline" style="padding:6px 10px; font-size:0.76rem;" onclick="clearThoughts()">Clear Log</button>
+            <button class="btn btn-outline" style="padding:5px 9px; font-size:0.74rem;" onclick="exportData()">Export JSON</button>
+            <button class="btn btn-outline" style="padding:5px 9px; font-size:0.74rem;" onclick="clearThoughts()">Clear Log</button>
           </div>
         </div>
         <div class="task-list" id="taskList"></div>
@@ -599,8 +586,8 @@
     <!-- MODULE 2: PLANT POLYGRAPH & BIO-SONIFICATION -->
     <section id="panel-plant" class="panel">
       <div class="card">
-        <h2>Backster 1966 Plant Polygraph & Bio-Sonification Studio</h2>
-        <p class="lead">Measures micro-changes in galvanic leaf conductance via ESP32/Arduino (Web Serial) or simulates Backster's watering, touch, electrostatic field, and threat-response curves in real time.</p>
+        <h2>Backster 1966 Plant Polygraph & Bio-Sonification</h2>
+        <p class="lead">Streams micro-changes in galvanic leaf conductance from ESP32/Arduino via Web Serial or simulates Backster's hydration, touch, proximity, and threat curves.</p>
 
         <div class="metrics-row">
           <div class="metric-box">
@@ -613,7 +600,7 @@
           </div>
           <div class="metric-box">
             <div class="label">Detected State</div>
-            <div class="val" id="plantState" style="font-size:1rem;">Baseline Calm</div>
+            <div class="val" id="plantState" style="font-size:0.95rem;">Baseline Calm</div>
           </div>
           <div class="metric-box">
             <div class="label">Synth Harmonic</div>
@@ -628,7 +615,7 @@
           <button class="btn btn-emerald" id="plantAudioBtn" onclick="togglePlantAudio()">Enable Plant Music Synth</button>
           <button class="btn btn-outline" onclick="triggerPlantStimulus('water')">Simulate: Watering</button>
           <button class="btn btn-outline" onclick="triggerPlantStimulus('touch')">Simulate: Leaf Touch</button>
-          <button class="btn btn-outline" onclick="triggerPlantStimulus('approach')">Simulate: Human Approach</button>
+          <button class="btn btn-outline" onclick="triggerPlantStimulus('approach')">Simulate: Approach</button>
           <button class="btn btn-rose" onclick="triggerPlantStimulus('threat')">Simulate: Threat Spike</button>
         </div>
       </div>
@@ -638,20 +625,20 @@
     <section id="panel-eeg" class="panel">
       <div class="card">
         <h2>Brainwave-Controlled Interface (Alpha / Beta BCI)</h2>
-        <p class="lead">Pairs with BLE EEG headbands via Web Bluetooth or runs live Alpha (8–12 Hz relaxation) and Beta (13–30 Hz focus) telemetry to trigger concentration-locked actions.</p>
+        <p class="lead">Pairs with BLE EEG headbands via Web Bluetooth or runs live Alpha (8–12 Hz relaxation) and Beta (13–30 Hz focus) telemetry with stereo binaural entrainment.</p>
 
         <div class="metrics-row">
           <div class="metric-box">
             <div class="label">Alpha (Calm 8–12 Hz)</div>
-            <div class="val" id="alphaVal" style="color:var(--emerald);">54%</div>
+            <div class="val" id="alphaVal" style="color:var(--emerald);">52%</div>
           </div>
           <div class="metric-box">
             <div class="label">Beta (Focus 13–30 Hz)</div>
-            <div class="val" id="betaVal" style="color:var(--violet);">46%</div>
+            <div class="val" id="betaVal" style="color:var(--violet);">48%</div>
           </div>
           <div class="metric-box">
             <div class="label">Mental State</div>
-            <div class="val" id="mentalState" style="font-size:1rem;">Balanced Flow</div>
+            <div class="val" id="mentalState" style="font-size:0.95rem;">Balanced Flow</div>
           </div>
           <div class="metric-box">
             <div class="label">Focus Lock Progress</div>
@@ -662,33 +649,42 @@
         <canvas id="eegCanvas"></canvas>
 
         <div class="slider-wrap">
-          <label for="mentalSlider" style="font-size:0.82rem; color:var(--muted);">
-            Live Mental State Simulator (Slide Left = Deep Alpha Meditation | Slide Right = Hyper-Focus Beta Trigger)
+          <label for="mentalSlider" style="font-size:0.8rem; color:var(--muted);">
+            Mental State Simulator (Left = Deep Alpha Calm | Right = Beta Focus Lock)
           </label>
           <input type="range" id="mentalSlider" min="0" max="100" value="48" oninput="updateMentalSlider(this.value)" />
         </div>
 
         <div class="controls-bar">
           <button class="btn btn-violet" onclick="connectEEGBluetooth()">Connect BLE EEG Headband</button>
-          <button class="btn btn-emerald" id="binauralBtn" onclick="toggleBinauralAudio()">Enable Adaptive Binaural Audio</button>
+          <button class="btn btn-emerald" id="binauralBtn" onclick="toggleBinauralAudio()">Enable Binaural Audio</button>
           <button class="btn btn-outline" onclick="setMentalPreset(20)">Preset: Alpha Calm</button>
-          <button class="btn btn-outline" onclick="setMentalPreset(88)">Preset: Beta Deep Focus</button>
+          <button class="btn btn-outline" onclick="setMentalPreset(88)">Preset: Beta Focus</button>
         </div>
       </div>
     </section>
 
-    <!-- MODULE 4: SIXTH SENSE CONFIGURATION -->
+    <!-- MODULE 4: HABITS & QUICK CONTACTS -->
     <section id="panel-sixth-sense" class="panel">
       <div class="card">
-        <h2>Anticipatory "Sixth Sense" Behavioral Engine</h2>
-        <p class="lead">Every action you execute trains local temporal weights (hour-of-day, weekday match, and frequency) so the top ribbon predicts what you need the moment you open the page.</p>
+        <h2>Quick Contact Directory (Auto-Matched in Voice & Text)</h2>
+        <p class="lead">Save frequent doctors, chemists, or vendors here. Saying or typing their name in Thought-to-Action automatically attaches their WhatsApp and call number.</p>
 
         <div class="thought-box">
-          <input type="text" id="habitLabel" placeholder="Add custom recurring action (e.g., Open Daily Call Planner)" />
-          <input type="text" id="habitHour" placeholder="Preferred Hour (0-23, e.g., 10)" style="max-width:210px;" />
-          <button class="btn" onclick="addCustomHabit()">Train Habit</button>
+          <input type="text" id="contactName" placeholder="Name (e.g., Dr. Gurram or Payal)" />
+          <input type="text" id="contactPhone" placeholder="10-digit Mobile (e.g., 9876543210)" />
+          <button class="btn btn-emerald" onclick="addQuickContact()">Save Contact</button>
         </div>
+        <div class="task-list" id="contactList" style="margin-bottom: 18px;"></div>
 
+        <h2>Anticipatory "Sixth Sense" Daily Schedule</h2>
+        <p class="lead">Customize the hourly actions that automatically appear in your top prediction bar throughout the day.</p>
+
+        <div class="thought-box">
+          <input type="text" id="habitLabel" placeholder="Action Title (e.g., Evening Margin & Composition Check)" />
+          <input type="text" id="habitHour" placeholder="Hour 0-23 (e.g., 20)" style="max-width:170px;" />
+          <button class="btn" onclick="addCustomHabit()">Add Habit</button>
+        </div>
         <div class="task-list" id="habitList"></div>
       </div>
     </section>
@@ -698,26 +694,37 @@
 
   <script>
     /* =========================================================================
-       STATE & PERSISTENCE
+       STATE & PERSISTENCE (v2 TAILORED DEFAULTS)
     ========================================================================= */
     const STORAGE_KEYS = {
-      THOUGHTS: 'telepathic_os_thoughts_v1',
-      HABITS: 'telepathic_os_habits_v1'
+      THOUGHTS: 'telepathic_os_thoughts_v2',
+      HABITS: 'telepathic_os_habits_v2',
+      CONTACTS: 'telepathic_os_contacts_v2'
     };
 
     const DEFAULT_HABITS = [
-      { id: 'h1', label: 'Morning Doctor Call List & Route Check', category: 'Field', hour: 9, count: 14, lastUsed: Date.now() - 86400000, actionType: 'thought', payload: 'Remind me today at 10 am to review priority doctor calls' },
-      { id: 'h2', label: 'Send Afternoon WhatsApp Follow-Up & Stock Check', category: 'Follow-Up', hour: 14, count: 11, lastUsed: Date.now() - 43200000, actionType: 'thought', payload: 'WhatsApp distributor to confirm afternoon order dispatch' },
-      { id: 'h3', label: 'Evening Formulation & Margin Audit', category: 'Strategy', hour: 20, count: 16, lastUsed: Date.now() - 7200000, actionType: 'thought', payload: 'Calculate 30 percent margin on 520 MRP' },
-      { id: 'h4', label: 'Plant Bio-Feedback Relaxation Session', category: 'Bio-Lab', hour: 21, count: 9, lastUsed: Date.now() - 3600000, actionType: 'tab', payload: 'plant' }
+      { id: 'h1', label: 'Morning Clinic & PCMC Doctor Call Route', category: 'Field Detailing', hour: 9, count: 16, lastUsed: Date.now(), actionType: 'thought', payload: 'Remind me today at 10 am to review PCMC doctor call route and visual aid' },
+      { id: 'h2', label: 'Afternoon Chemist & Stock Dispatch Follow-Up', category: 'Distribution', hour: 14, count: 13, lastUsed: Date.now(), actionType: 'thought', payload: 'WhatsApp chemist counter to confirm afternoon stock dispatch' },
+      { id: 'h3', label: 'Vendor PI, Blister & Monocarton Proof Check', category: 'Manufacturing', hour: 17, count: 12, lastUsed: Date.now(), actionType: 'thought', payload: 'WhatsApp Payal to review Proforma Invoice and packaging proof' },
+      { id: 'h4', label: 'Evening MRP / PTR / PTS & Formulation Audit', category: 'Strategy', hour: 20, count: 18, lastUsed: Date.now(), actionType: 'thought', payload: 'PTR PTS on 450 MRP' },
+      { id: 'h5', label: 'Night Plant Bio-Feedback & Alpha Wind-Down', category: 'Bio-Lab', hour: 22, count: 14, lastUsed: Date.now(), actionType: 'tab', payload: 'plant' }
+    ];
+
+    const DEFAULT_CONTACTS = [
+      { id: 'c1', name: 'Dr. Gurram', phone: '' },
+      { id: 'c2', name: 'Dr. Pratibha Chavan', phone: '' },
+      { id: 'c3', name: 'Payal', phone: '' },
+      { id: 'c4', name: 'Pro Life Chemist', phone: '' }
     ];
 
     let thoughts = JSON.parse(localStorage.getItem(STORAGE_KEYS.THOUGHTS) || '[]');
     let habits = JSON.parse(localStorage.getItem(STORAGE_KEYS.HABITS) || 'null') || DEFAULT_HABITS;
+    let contacts = JSON.parse(localStorage.getItem(STORAGE_KEYS.CONTACTS) || 'null') || DEFAULT_CONTACTS;
 
     function saveState() {
       localStorage.setItem(STORAGE_KEYS.THOUGHTS, JSON.stringify(thoughts));
       localStorage.setItem(STORAGE_KEYS.HABITS, JSON.stringify(habits));
+      localStorage.setItem(STORAGE_KEYS.CONTACTS, JSON.stringify(contacts));
     }
 
     function showToast(msg) {
@@ -734,7 +741,7 @@
     }
 
     /* =========================================================================
-       MODULE 4: SIXTH SENSE PREDICTIVE ENGINE
+       SIXTH SENSE PREDICTIVE ENGINE & QUICK CONTACTS
     ========================================================================= */
     function getActiveHour() {
       const sim = document.getElementById('timeSimulator').value;
@@ -755,8 +762,7 @@
     function renderSixthSense() {
       const ranked = computePredictions();
       const top3 = ranked.slice(0, 3);
-      const container = document.getElementById('topPredictions');
-      container.innerHTML = top3.map(item => `
+      document.getElementById('topPredictions').innerHTML = top3.map(item => `
         <div class="ss-card" onclick="triggerHabit('${item.id}')">
           <div>
             <div class="ss-card-title">${escapeHtml(item.label)}</div>
@@ -766,16 +772,28 @@
         </div>
       `).join('');
 
-      const list = document.getElementById('habitList');
-      list.innerHTML = ranked.map(h => `
+      document.getElementById('habitList').innerHTML = ranked.map(h => `
         <div class="task-item">
           <div>
             <strong>${escapeHtml(h.label)}</strong>
-            <div class="ss-card-meta">Peak Hour: ${String(h.hour).padStart(2, '0')}:00 • Used ${h.count}x • Current Confidence: ${h.confidence}%</div>
+            <div class="ss-card-meta">Peak: ${String(h.hour).padStart(2, '0')}:00 • Used ${h.count}x • Match: ${h.confidence}%</div>
           </div>
           <div class="controls-bar">
-            <button class="btn btn-outline" style="padding:6px 10px; font-size:0.76rem;" onclick="triggerHabit('${h.id}')">Run Now</button>
-            <button class="btn btn-rose" style="padding:6px 10px; font-size:0.76rem;" onclick="deleteHabit('${h.id}')">Delete</button>
+            <button class="btn btn-outline" style="padding:5px 9px; font-size:0.74rem;" onclick="triggerHabit('${h.id}')">Run</button>
+            <button class="btn btn-rose" style="padding:5px 9px; font-size:0.74rem;" onclick="deleteHabit('${h.id}')">×</button>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('contactList').innerHTML = contacts.map(c => `
+        <div class="task-item">
+          <div>
+            <strong>${escapeHtml(c.name)}</strong>
+            <div class="ss-card-meta">${c.phone ? escapeHtml(c.phone) : 'No number saved yet'}</div>
+          </div>
+          <div class="controls-bar">
+            <button class="btn btn-outline" style="padding:5px 9px; font-size:0.74rem;" onclick="useExample('WhatsApp ${escapeHtml(c.name)} regarding today update')">Use</button>
+            <button class="btn btn-rose" style="padding:5px 9px; font-size:0.74rem;" onclick="deleteContact('${c.id}')">×</button>
           </div>
         </div>
       `).join('');
@@ -791,26 +809,26 @@
 
       if (h.actionType === 'tab') {
         switchTab(h.payload);
-        showToast(`Anticipated & opened: ${h.label}`);
+        showToast(`Opened: ${h.label}`);
       } else {
         switchTab('thought');
         document.getElementById('thoughtInput').value = h.payload;
         parseThoughtLive();
-        showToast(`Loaded predicted intent: ${h.label}`);
+        showToast(`Loaded: ${h.label}`);
       }
     }
 
     function addCustomHabit() {
       const label = document.getElementById('habitLabel').value.trim();
       const hourRaw = parseInt(document.getElementById('habitHour').value, 10);
-      if (!label) return showToast('Enter an action label first.');
+      if (!label) return showToast('Enter an action title first.');
       const hour = (!isNaN(hourRaw) && hourRaw >= 0 && hourRaw <= 23) ? hourRaw : new Date().getHours();
       habits.push({
         id: 'h_' + Date.now(),
         label,
         category: 'Custom',
         hour,
-        count: 5,
+        count: 6,
         lastUsed: Date.now(),
         actionType: 'thought',
         payload: label
@@ -819,7 +837,7 @@
       document.getElementById('habitHour').value = '';
       saveState();
       renderSixthSense();
-      showToast('Habit trained into Sixth Sense model.');
+      showToast('Added to Sixth Sense schedule.');
     }
 
     function deleteHabit(id) {
@@ -828,23 +846,70 @@
       renderSixthSense();
     }
 
+    function addQuickContact() {
+      const name = document.getElementById('contactName').value.trim();
+      const phone = document.getElementById('contactPhone').value.replace(/\D/g, '');
+      if (!name) return showToast('Enter a contact name.');
+      const existing = contacts.find(c => c.name.toLowerCase() === name.toLowerCase());
+      if (existing) {
+        existing.phone = phone;
+      } else {
+        contacts.unshift({ id: 'c_' + Date.now(), name, phone });
+      }
+      document.getElementById('contactName').value = '';
+      document.getElementById('contactPhone').value = '';
+      saveState();
+      renderSixthSense();
+      showToast(`Saved ${name} to Quick Contacts.`);
+    }
+
+    function deleteContact(id) {
+      contacts = contacts.filter(c => c.id !== id);
+      saveState();
+      renderSixthSense();
+    }
+
     document.getElementById('timeSimulator').addEventListener('change', renderSixthSense);
 
     /* =========================================================================
-       MODULE 1: THOUGHT-TO-ACTION VOICE & NLP PARSER
+       THOUGHT-TO-ACTION VOICE & NLP PARSER (ENGLISH + HINGLISH + PHARMA MATH)
     ========================================================================= */
     let currentParsed = null;
 
     function useExample(text) {
+      switchTab('thought');
       document.getElementById('thoughtInput').value = text;
       parseThoughtLive();
+    }
+
+    function formatIndianPhone(rawDigits) {
+      if (!rawDigits) return '';
+      if (rawDigits.length === 10) return '91' + rawDigits;
+      return rawDigits;
     }
 
     function parseThought(raw) {
       const text = raw.trim();
       if (!text) return null;
 
-      // 1. Math / Margin quick calculation detection
+      // 1. Pharma MRP -> PTR (20% retailer) -> PTS (10% stockist) Calculator
+      const ptrMatch = text.match(/(?:ptr|pts|pharma\s*margin)\s*(?:on|of|for)?\s*(\d+(?:\.\d+)?)/i);
+      if (ptrMatch) {
+        const mrp = parseFloat(ptrMatch[1]);
+        const ptr = (mrp * 0.80).toFixed(2);
+        const pts = (parseFloat(ptr) * 0.90).toFixed(2);
+        return {
+          raw: text,
+          intent: `MRP ₹${mrp} → PTR ₹${ptr} (20%) → PTS ₹${pts} (10%)`,
+          entity: `MRP ₹${mrp}`,
+          phone: '',
+          dateObj: new Date(),
+          timeLabel: 'Pharma Trade Structure',
+          whatsappText: `Rate Structure for MRP ₹${mrp}: PTR = ₹${ptr} | PTS = ₹${pts}`
+        };
+      }
+
+      // 2. General Percentage Margin / Discount Calculator
       const marginMatch = text.match(/(\d+(?:\.\d+)?)\s*(?:%|percent)\s*(?:margin|off|discount)?\s*(?:on|of)\s*(\d+(?:\.\d+)?)/i);
       if (marginMatch) {
         const pct = parseFloat(marginMatch[1]);
@@ -853,32 +918,42 @@
         const net = (base - profit).toFixed(2);
         return {
           raw: text,
-          intent: `Instant Calculation: ${pct}% of ${base} = ${profit} (Net: ${net})`,
-          entity: `Base ${base} @ ${pct}%`,
+          intent: `${pct}% of ₹${base} = ₹${profit} (Net: ₹${net})`,
+          entity: `Base ₹${base} @ ${pct}%`,
           phone: '',
           dateObj: new Date(),
-          timeLabel: 'Immediate Result',
-          whatsappText: `Calculation for ${base} at ${pct}%: Margin = ${profit}, Net = ${net}`,
-          isCalc: true
+          timeLabel: 'Instant Calculation',
+          whatsappText: `Calculation on ₹${base} at ${pct}%: Margin = ₹${profit}, Net = ₹${net}`
         };
       }
 
-      // 2. Phone extraction
-      const phoneMatch = text.match(/(?:\+?\d[\d\s-]{8,13}\d)/);
-      const phone = phoneMatch ? phoneMatch[0].replace(/[\s-]/g, '') : '';
-
-      // 3. Entity / Contact extraction
+      // 3. Match Saved Quick Contact first, then fallback to regex entity
       let entity = 'General Contact';
-      const personMatch = text.match(/(?:call|whatsapp|message|text|meet|with|to)\s+((?:Dr\.?\s+)?[A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)?)/);
-      if (personMatch) {
-        entity = personMatch[1].trim();
+      let phone = '';
+      const lowerText = text.toLowerCase();
+      for (const c of contacts) {
+        if (lowerText.includes(c.name.toLowerCase())) {
+          entity = c.name;
+          if (c.phone) phone = c.phone;
+          break;
+        }
       }
 
-      // 4. Date & Time extraction
+      const phoneMatch = text.match(/(?:\+?\d[\d\s-]{8,13}\d)/);
+      if (phoneMatch) {
+        phone = phoneMatch[0].replace(/[\s-]/g, '');
+      }
+
+      if (entity === 'General Contact') {
+        const personMatch = text.match(/(?:call|whatsapp|message|text|meet|with|to)\s+((?:Dr\.?\s+)?[A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)?)/);
+        if (personMatch) entity = personMatch[1].trim();
+      }
+
+      // 4. English + Hinglish Date & Time Extraction
       const targetDate = new Date();
       let hasExplicitTime = false;
 
-      if (/\btomorrow\b/i.test(text)) {
+      if (/\b(tomorrow|kal)\b/i.test(text)) {
         targetDate.setDate(targetDate.getDate() + 1);
       } else {
         const days = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
@@ -890,14 +965,18 @@
         });
       }
 
-      const timeMatch = text.match(/\b(?:at\s+)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\b/i);
+      const timeMatch = text.match(/\b(?:at\s+|subah\s+|shaam\s+)?(\d{1,2})(?::(\d{2}))?\s*(am|pm|baje)?\b/i);
       if (timeMatch && !(phone && timeMatch[0].length > 5)) {
         let hrs = parseInt(timeMatch[1], 10);
         const mins = timeMatch[2] ? parseInt(timeMatch[2], 10) : 0;
         const meridiem = timeMatch[3] ? timeMatch[3].toLowerCase() : null;
-        if (meridiem === 'pm' && hrs < 12) hrs += 12;
-        if (meridiem === 'am' && hrs === 12) hrs = 0;
-        if (!meridiem && hrs >= 1 && hrs <= 7) hrs += 12;
+        const isEveningHinglish = /\b(shaam|raat)\b/i.test(text);
+        const isMorningHinglish = /\bsubah\b/i.test(text);
+
+        if ((meridiem === 'pm' || isEveningHinglish) && hrs < 12) hrs += 12;
+        if ((meridiem === 'am' || isMorningHinglish) && hrs === 12) hrs = 0;
+        if (!meridiem && !isMorningHinglish && !isEveningHinglish && hrs >= 1 && hrs <= 7) hrs += 12;
+
         if (hrs >= 0 && hrs <= 23) {
           targetDate.setHours(hrs, mins, 0, 0);
           hasExplicitTime = true;
@@ -906,14 +985,14 @@
 
       // 5. Intent Classification
       let intent = 'Actionable Note & Reminder';
-      if (/\b(whatsapp|message|text|send)\b/i.test(text)) intent = 'WhatsApp Dispatch & Follow-Up';
-      else if (/\b(call|phone|ring|dial)\b/i.test(text)) intent = 'Phone Call + Calendar Alert';
-      else if (/\b(schedule|meeting|remind|appointment)\b/i.test(text)) intent = 'Calendar Event (.ics)';
+      if (/\b(whatsapp|message|text|send|bhejo)\b/i.test(text)) intent = 'WhatsApp Follow-Up';
+      else if (/\b(call|phone|ring|dial|karo)\b/i.test(text)) intent = 'Phone Call + Alert';
+      else if (/\b(schedule|meeting|remind|appointment)\b/i.test(text)) intent = 'Calendar Reminder (.ics)';
 
-      const cleanMsg = text.replace(/^(remind me|please|can you)\s+/i, '');
+      const cleanMsg = text.replace(/^(remind me|please|can you|kal|aaj)\s+/i, '');
       const timeLabel = hasExplicitTime
         ? targetDate.toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
-        : 'Today (Unscheduled)';
+        : 'Today';
 
       return {
         raw: text,
@@ -941,15 +1020,16 @@
 
       document.getElementById('pIntent').textContent = currentParsed.intent;
       document.getElementById('pEntity').textContent = currentParsed.entity;
-      document.getElementById('pPhone').textContent = currentParsed.phone || 'Not specified';
+      document.getElementById('pPhone').textContent = currentParsed.phone || 'Not saved (add in Tab 4)';
       document.getElementById('pTime').textContent = currentParsed.timeLabel;
 
-      const waUrl = currentParsed.phone
-        ? `https://wa.me/${currentParsed.phone.replace(/\D/g, '')}?text=${encodeURIComponent(currentParsed.whatsappText)}`
+      const waDigits = formatIndianPhone(currentParsed.phone.replace(/\D/g, ''));
+      const waUrl = waDigits
+        ? `https://wa.me/${waDigits}?text=${encodeURIComponent(currentParsed.whatsappText)}`
         : `https://wa.me/?text=${encodeURIComponent(currentParsed.whatsappText)}`;
 
       let btns = `<a class="btn btn-emerald" href="${waUrl}" target="_blank" rel="noopener">Open WhatsApp Ready</a>`;
-      btns += `<button class="btn btn-outline" onclick="downloadICS()">Download Calendar (.ics)</button>`;
+      btns += `<button class="btn btn-outline" onclick="downloadICS()">Calendar (.ics)</button>`;
       if (currentParsed.phone) {
         btns += `<a class="btn btn-outline" href="tel:${currentParsed.phone}">Call ${escapeHtml(currentParsed.phone)}</a>`;
       }
@@ -970,42 +1050,43 @@
         label: currentParsed.raw.slice(0, 46) + (currentParsed.raw.length > 46 ? '...' : ''),
         category: 'Learned Thought',
         hour: hr,
-        count: 3,
+        count: 4,
         lastUsed: Date.now(),
         actionType: 'thought',
         payload: currentParsed.raw
       });
-      if (habits.length > 12) habits.shift();
+      if (habits.length > 14) habits.shift();
 
       saveState();
       renderThoughts();
       renderSixthSense();
       document.getElementById('thoughtInput').value = '';
       parseThoughtLive();
-      showToast('Thought executed, logged & learned by Sixth Sense.');
+      showToast('Logged & learned by Sixth Sense.');
     }
 
     function renderThoughts() {
       document.getElementById('taskCount').textContent = thoughts.length;
       const list = document.getElementById('taskList');
       if (!thoughts.length) {
-        list.innerHTML = `<div class="ss-card-meta">No thoughts logged yet. Try clicking one of the chips above or using the microphone.</div>`;
+        list.innerHTML = `<div class="ss-card-meta">No thoughts logged yet. Tap any chip above or speak into the mic.</div>`;
         return;
       }
       list.innerHTML = thoughts.map(t => {
-        const waUrl = t.phone
-          ? `https://wa.me/${t.phone.replace(/\D/g, '')}?text=${encodeURIComponent(t.whatsappText)}`
+        const waDigits = formatIndianPhone((t.phone || '').replace(/\D/g, ''));
+        const waUrl = waDigits
+          ? `https://wa.me/${waDigits}?text=${encodeURIComponent(t.whatsappText)}`
           : `https://wa.me/?text=${encodeURIComponent(t.whatsappText)}`;
         return `
           <div class="task-item">
             <div>
               <strong>${escapeHtml(t.raw)}</strong>
-              <div class="ss-card-meta">${escapeHtml(t.intent)} • ${escapeHtml(t.timeLabel)} • Logged ${escapeHtml(t.createdAt)}</div>
+              <div class="ss-card-meta">${escapeHtml(t.intent)} • ${escapeHtml(t.timeLabel)} • ${escapeHtml(t.createdAt)}</div>
             </div>
             <div class="controls-bar">
-              <a class="btn btn-emerald" style="padding:6px 10px; font-size:0.76rem;" href="${waUrl}" target="_blank" rel="noopener">WhatsApp</a>
-              <button class="btn btn-outline" style="padding:6px 10px; font-size:0.76rem;" onclick="downloadICSById('${t.id}')">.ics</button>
-              <button class="btn btn-rose" style="padding:6px 10px; font-size:0.76rem;" onclick="deleteThought('${t.id}')">×</button>
+              <a class="btn btn-emerald" style="padding:5px 9px; font-size:0.74rem;" href="${waUrl}" target="_blank" rel="noopener">WhatsApp</a>
+              <button class="btn btn-outline" style="padding:5px 9px; font-size:0.74rem;" onclick="downloadICSById('${t.id}')">.ics</button>
+              <button class="btn btn-rose" style="padding:5px 9px; font-size:0.74rem;" onclick="deleteThought('${t.id}')">×</button>
             </div>
           </div>
         `;
@@ -1057,20 +1138,20 @@
     }
 
     function exportData() {
-      const blob = new Blob([JSON.stringify({ thoughts, habits }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ thoughts, habits, contacts }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = 'telepathic-os-backup.json';
       a.click();
     }
 
-    // Web Speech API
+    // Web Speech API (en-IN supports English + Hinglish naturally)
     let recognition = null;
     let isRecording = false;
     function toggleVoice() {
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRecognition) {
-        return showToast('Voice recognition requires Chrome/Edge. Type directly into the input box!');
+        return showToast('Voice recognition requires Chrome/Edge.');
       }
       if (!recognition) {
         recognition = new SpeechRecognition();
@@ -1099,39 +1180,31 @@
     }
 
     /* =========================================================================
-       MODULE 2: PLANT POLYGRAPH & BIO-SONIFICATION (WEB SERIAL + WEB AUDIO)
+       PLANT POLYGRAPH & BIO-SONIFICATION
     ========================================================================= */
     const plantBuffer = new Array(220).fill(512);
     let plantBaseline = 512;
     let plantTarget = 512;
     let plantSerialConnected = false;
-    let plantAudioCtx = null;
-    let plantOsc = null;
-    let plantGain = null;
-    let plantAudioEnabled = false;
+    let plantAudioCtx = null, plantOsc = null, plantGain = null, plantAudioEnabled = false;
 
     const PENTATONIC = [
-      { note: 'C4', freq: 261.63 },
-      { note: 'D4', freq: 293.66 },
-      { note: 'E4', freq: 329.63 },
-      { note: 'G4', freq: 392.00 },
-      { note: 'A4', freq: 440.00 },
-      { note: 'C5', freq: 523.25 },
-      { note: 'D5', freq: 587.33 },
-      { note: 'E5', freq: 659.25 }
+      { note: 'C4', freq: 261.63 }, { note: 'D4', freq: 293.66 },
+      { note: 'E4', freq: 329.63 }, { note: 'G4', freq: 392.00 },
+      { note: 'A4', freq: 440.00 }, { note: 'C5', freq: 523.25 },
+      { note: 'D5', freq: 587.33 }, { note: 'E5', freq: 659.25 }
     ];
 
     async function connectPlantSerial() {
       if (!('serial' in navigator)) {
-        return showToast('Web Serial requires desktop Chrome/Edge. Using live simulator!');
+        return showToast('Web Serial requires desktop Chrome/Edge. Using simulator!');
       }
       try {
         const port = await navigator.serial.requestPort();
         await port.open({ baudRate: 115200 });
         plantSerialConnected = true;
         document.getElementById('plantStatus').textContent = 'Live USB Leaf Sensor';
-        showToast('Connected to ESP32/Arduino Plant Sensor!');
-
+        showToast('Connected to Plant Sensor!');
         const decoder = new TextDecoderStream();
         port.readable.pipeTo(decoder.writable);
         const reader = decoder.readable.getReader();
@@ -1144,13 +1217,11 @@
           partial = lines.pop();
           for (const line of lines) {
             const num = parseFloat(line.trim());
-            if (!isNaN(num)) {
-              plantTarget = Math.max(0, Math.min(1023, num));
-            }
+            if (!isNaN(num)) plantTarget = Math.max(0, Math.min(1023, num));
           }
         }
       } catch (err) {
-        showToast('Serial connection cancelled or unavailable.');
+        showToast('Serial connection cancelled.');
       }
     }
 
@@ -1166,7 +1237,7 @@
         document.getElementById('plantState').textContent = 'Electrostatic Field Shift';
       } else if (type === 'threat') {
         plantTarget = 920;
-        document.getElementById('plantState').textContent = 'High-Amplitude Alarm Spike!';
+        document.getElementById('plantState').textContent = 'High-Amplitude Alarm!';
       }
       setTimeout(() => {
         if (!plantSerialConnected) {
@@ -1188,7 +1259,7 @@
         plantGain.connect(plantAudioCtx.destination);
         plantOsc.start();
         plantAudioEnabled = true;
-        document.getElementById('plantAudioBtn').textContent = 'Mute Plant Music Synth';
+        document.getElementById('plantAudioBtn').textContent = 'Mute Plant Synth';
         showToast('Plant Bio-Sonification active.');
       } else {
         plantOsc.stop();
@@ -1242,14 +1313,10 @@
     }
 
     /* =========================================================================
-       MODULE 3: BRAINWAVE EEG BCI (WEB BLUETOOTH + SIMULATOR)
+       BRAINWAVE EEG BCI
     ========================================================================= */
-    let betaLevel = 48;
-    let alphaLevel = 52;
-    let focusHoldFrames = 0;
-    let eegPhase = 0;
-    let binauralEnabled = false;
-    let binCtx = null, binLeft = null, binRight = null;
+    let betaLevel = 48, alphaLevel = 52, focusHoldFrames = 0, eegPhase = 0;
+    let binauralEnabled = false, binCtx = null, binLeft = null, binRight = null;
 
     function updateMentalSlider(val) {
       betaLevel = parseInt(val, 10);
@@ -1257,7 +1324,7 @@
       document.getElementById('alphaVal').textContent = `${alphaLevel}%`;
       document.getElementById('betaVal').textContent = `${betaLevel}%`;
 
-      document.body.classList.remove('state-alpha', 'state-beta', 'state-spike');
+      document.body.classList.remove('state-alpha', 'state-beta');
       if (alphaLevel >= 65) {
         document.body.classList.add('state-alpha');
         document.getElementById('mentalState').textContent = 'Alpha Calm (8–12 Hz)';
@@ -1281,7 +1348,7 @@
 
     async function connectEEGBluetooth() {
       if (!('bluetooth' in navigator)) {
-        return showToast('Web Bluetooth requires Chrome/Edge on HTTPS. Using live simulator!');
+        return showToast('Web Bluetooth requires Chrome/Edge on HTTPS.');
       }
       try {
         const device = await navigator.bluetooth.requestDevice({
@@ -1315,13 +1382,13 @@
         binRight.start();
         binauralEnabled = true;
         document.getElementById('binauralBtn').textContent = 'Stop Binaural Audio';
-        showToast('Stereo binaural entrainment active (use headphones for best effect).');
+        showToast('Binaural audio active (best with earphones).');
       } else {
         binLeft.stop();
         binRight.stop();
         binCtx.close();
         binauralEnabled = false;
-        document.getElementById('binauralBtn').textContent = 'Enable Adaptive Binaural Audio';
+        document.getElementById('binauralBtn').textContent = 'Enable Binaural Audio';
       }
     }
 
@@ -1330,7 +1397,7 @@
         focusHoldFrames = Math.min(90, focusHoldFrames + 1);
         if (focusHoldFrames === 90) {
           focusHoldFrames = 0;
-          showToast('Telepathic Focus Lock Triggered! Opening Thought-to-Action Stream.');
+          showToast('Focus Lock Triggered! Opening Thought Stream.');
           switchTab('thought');
         }
       } else {
