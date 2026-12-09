@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="dark" />
-  <title>Telepathic OS — Field, Bio-Signal & Anticipatory Engine</title>
+  <title>6th Sense — Next-Step Prediction Engine</title>
   <style>
     :root {
       --bg: #070b14;
@@ -21,16 +21,6 @@
       --glow: rgba(56, 189, 248, 0.16);
     }
 
-    body.state-alpha {
-      --accent: #10b981;
-      --glow: rgba(16, 185, 129, 0.20);
-    }
-
-    body.state-beta {
-      --accent: #a855f7;
-      --glow: rgba(168, 85, 247, 0.22);
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -45,22 +35,23 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background-color: var(--bg);
-      background-image: radial-gradient(circle at 50% 0%, var(--glow), #070b14 380px);
+      background-image: radial-gradient(circle at 50% 0%, var(--glow), #070b14 360px);
       min-height: 100vh;
       line-height: 1.5;
     }
 
     .container {
-      max-width: 1180px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 16px 14px 60px;
+      padding: 14px 12px 70px;
     }
 
+    /* Top Bar */
     header {
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.92);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 12px 14px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -72,17 +63,21 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
     }
 
-    .pulse-orb {
+    .orb {
       width: 12px;
       height: 12px;
       border-radius: 50%;
       background: var(--accent);
       box-shadow: 0 0 14px var(--accent);
-      flex-shrink: 0;
       animation: pulse 2s infinite;
+    }
+
+    .orb.ai-active {
+      background: var(--violet);
+      box-shadow: 0 0 16px var(--violet);
     }
 
     @keyframes pulse {
@@ -91,227 +86,36 @@
     }
 
     h1 {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
-      color: #f8fafc;
       letter-spacing: -0.02em;
     }
 
     .subtitle {
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    .status-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .pill {
-      font-size: 0.72rem;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: #070b14;
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-
-    .pill strong {
-      color: #f8fafc;
-    }
-
-    /* Sixth Sense Top Ribbon */
-    .sixth-sense-bar {
-      background: linear-gradient(135deg, #0f172a, #162038);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: 14px;
-      padding: 13px 14px;
-      margin-bottom: 14px;
-    }
-
-    .ss-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .ss-label {
       font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      font-weight: 700;
+      color: var(--muted);
     }
 
-    .ss-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 8px;
-    }
-
-    .ss-card {
-      background: #070b14;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 11px;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s ease;
+    .header-actions {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
-    .ss-card:hover {
-      transform: translateY(-1px);
-      border-color: var(--accent);
-    }
-
-    .ss-card-title {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: #f8fafc;
-    }
-
-    .ss-card-meta {
-      font-size: 0.71rem;
-      color: var(--muted);
-    }
-
-    .confidence-badge {
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 3px 7px;
-      border-radius: 6px;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent);
-      white-space: nowrap;
-    }
-
-    /* Navigation Tabs */
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    @media (max-width: 760px) {
-      .tabs {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .tab-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 10px 12px;
-      border-radius: 11px;
-      cursor: pointer;
-      text-align: left;
-      transition: all 0.2s ease;
-    }
-
-    .tab-btn:hover {
-      border-color: var(--accent);
-      color: #f8fafc;
-    }
-
-    .tab-btn.active {
-      background: var(--surface-2);
-      border-color: var(--accent);
-      color: #f8fafc;
-      box-shadow: 0 0 18px var(--glow);
-    }
-
-    .tab-title {
-      display: block;
-      font-weight: 600;
-      font-size: 0.86rem;
-    }
-
-    .tab-desc {
-      display: block;
-      font-size: 0.71rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    /* Panels */
-    .panel {
-      display: none;
-    }
-
-    .panel.active {
-      display: block;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 14px;
-    }
-
-    .card h2 {
-      font-size: 1rem;
-      margin-bottom: 4px;
-      color: #f8fafc;
-    }
-
-    .card p.lead {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .thought-box {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    @media (max-width: 640px) {
-      .thought-box {
-        flex-direction: column;
-      }
-    }
-
-    input[type="text"], select {
-      width: 100%;
-      background: #070b14;
-      border: 1px solid var(--border);
-      color: #f8fafc;
-      padding: 11px 13px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      outline: none;
-    }
-
-    input[type="text"]:focus, select:focus {
-      border-color: var(--accent);
-    }
-
+    /* Buttons & Inputs */
     .btn {
       background: var(--accent);
       color: #041019;
       border: none;
-      padding: 10px 14px;
+      padding: 9px 13px;
       border-radius: 9px;
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       text-decoration: none;
       white-space: nowrap;
       transition: opacity 0.2s ease, transform 0.1s ease;
@@ -329,6 +133,7 @@
     .btn-outline:hover { border-color: var(--accent); }
     .btn-emerald { background: var(--emerald); color: #03150e; }
     .btn-violet { background: var(--violet); color: #fff; }
+    .btn-amber { background: var(--amber); color: #1a1002; }
     .btn-rose { background: var(--rose); color: #fff; }
 
     .btn.recording {
@@ -337,11 +142,86 @@
       animation: pulse 1s infinite;
     }
 
-    .example-chips {
+    textarea, input[type="text"], input[type="password"] {
+      width: 100%;
+      background: #070b14;
+      border: 1px solid var(--border);
+      color: #f8fafc;
+      padding: 12px 13px;
+      border-radius: 11px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      outline: none;
+      resize: vertical;
+    }
+
+    textarea:focus, input:focus {
+      border-color: var(--accent);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+
+    .section-tag {
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    /* Unfinished Thread Memory Banner */
+    .memory-card {
+      background: linear-gradient(135deg, #0f172a, #17213b);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--emerald);
+      border-radius: 13px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .memory-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .memory-item:first-of-type {
+      border-top: none;
+      padding-top: 4px;
+    }
+
+    /* Thought Input & Whisper */
+    .input-controls {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .whisper-box {
+      margin-top: 10px;
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .whisper-label {
+      font-size: 0.72rem;
+      color: var(--accent);
+      font-weight: 600;
     }
 
     .chip {
@@ -359,107 +239,135 @@
       color: #f8fafc;
     }
 
-    .intent-preview {
+    /* 6th Sense Output Blueprint */
+    .blueprint {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .blueprint.visible {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .step-card {
       background: #070b14;
-      border: 1px dashed var(--accent);
+      border: 1px solid var(--border);
       border-radius: 11px;
       padding: 12px;
-      margin-bottom: 14px;
+      position: relative;
     }
 
-    .intent-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 8px;
-      margin-bottom: 10px;
+    .step-card.now {
+      border-color: var(--accent);
+      box-shadow: 0 0 18px var(--glow);
     }
 
-    .intent-field {
-      background: var(--surface);
-      padding: 8px 10px;
-      border-radius: 8px;
-      font-size: 0.79rem;
-    }
-
-    .intent-field span {
-      display: block;
+    .step-badge {
       font-size: 0.68rem;
-      color: var(--muted);
+      font-weight: 700;
       text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 7px;
+      border-radius: 5px;
+      display: inline-block;
+      margin-bottom: 6px;
     }
 
-    .action-row, .controls-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
+    .badge-now { background: rgba(56, 189, 248, 0.16); color: var(--accent); }
+    .badge-next { background: rgba(16, 185, 129, 0.16); color: var(--emerald); }
+    .badge-end { background: rgba(168, 85, 247, 0.16); color: var(--violet); }
+
+    .step-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #f8fafc;
     }
 
-    .task-list {
+    .step-detail {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .blindspot-box {
+      background: rgba(245, 158, 11, 0.09);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 11px;
+      padding: 11px 13px;
+      margin: 12px 0;
+      font-size: 0.82rem;
+    }
+
+    .blindspot-box strong {
+      color: var(--amber);
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+
+    /* Checklist */
+    .checklist {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
+      margin: 10px 0 14px;
     }
 
-    .task-item {
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
       background: #070b14;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 0.83rem;
     }
 
-    canvas {
-      width: 100%;
-      height: 220px;
-      background: #040811;
+    .check-row input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--emerald);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .check-row.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    /* WhatsApp Box */
+    .wa-draft-box {
+      background: #070b14;
       border: 1px solid var(--border);
       border-radius: 11px;
+      padding: 11px;
+      margin-top: 10px;
+    }
+
+    /* Drawer / Settings */
+    .drawer {
+      display: none;
+    }
+
+    .drawer.open {
       display: block;
-      margin: 12px 0;
-    }
-
-    .metrics-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .metric-box {
-      background: #070b14;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 10px;
-    }
-
-    .metric-box .label {
-      font-size: 0.69rem;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    .metric-box .val {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-top: 2px;
-      color: var(--accent);
-    }
-
-    .slider-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin: 12px 0;
-    }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent);
     }
 
     .toast {
@@ -472,7 +380,7 @@
       padding: 10px 14px;
       border-radius: 10px;
       font-size: 0.82rem;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
       opacity: 0;
       pointer-events: none;
       transform: translateY(10px);
@@ -490,202 +398,108 @@
   <div class="container">
     <header>
       <div class="brand">
-        <div class="pulse-orb"></div>
+        <div class="orb" id="brainOrb"></div>
         <div>
-          <h1>Telepathic OS</h1>
-          <div class="subtitle">Field Intent • Plant Polygraph • Brainwave BCI • Sixth Sense</div>
+          <h1>6th Sense</h1>
+          <div class="subtitle" id="engineLabel">Causal Next-Step Oracle • Offline + AI Ready</div>
         </div>
       </div>
-      <div class="status-pills">
-        <div class="pill">Clock: <strong id="liveClock">--:--</strong></div>
-        <div class="pill">Plant: <strong id="plantStatus">Simulator Ready</strong></div>
-        <div class="pill">EEG: <strong id="eegStatus">Simulator Ready</strong></div>
+      <div class="header-actions">
+        <button class="btn btn-outline" onclick="toggleDrawer('contactsDrawer')">Contacts</button>
+        <button class="btn btn-violet" onclick="toggleDrawer('aiDrawer')">AI Brain</button>
       </div>
     </header>
 
-    <!-- ALWAYS-ON ANTICIPATORY SIXTH SENSE RIBBON -->
-    <section class="sixth-sense-bar">
-      <div class="ss-header">
-        <span class="ss-label">Sixth Sense — Predicted Next Actions for Right Now</span>
-        <div class="controls-bar">
-          <select id="timeSimulator" style="padding: 5px 9px; font-size: 0.76rem; width: auto;">
-            <option value="live">Context: Current Real Time</option>
-            <option value="9">09:30 AM (Morning Clinic & Route Prep)</option>
-            <option value="14">02:30 PM (Afternoon Chemist & Dispatch)</option>
-            <option value="17">05:30 PM (Vendor PI & Packaging Proofs)</option>
-            <option value="20">08:30 PM (Formulation & MRP Margin Audit)</option>
-            <option value="22">10:00 PM (Plant Bio-Feedback & Wind-Down)</option>
-          </select>
-          <button class="btn btn-outline" style="padding: 5px 9px; font-size: 0.73rem;" onclick="switchTab('sixth-sense')">Habits & Contacts</button>
-        </div>
-      </div>
-      <div class="ss-cards" id="topPredictions"></div>
-    </section>
-
-    <!-- NAVIGATION -->
-    <nav class="tabs">
-      <button class="tab-btn active" data-tab="thought" onclick="switchTab('thought')">
-        <span class="tab-title">1. Thought-to-Action</span>
-        <span class="tab-desc">Voice/text → WhatsApp, PTR/PTS, Calendar</span>
-      </button>
-      <button class="tab-btn" data-tab="plant" onclick="switchTab('plant')">
-        <span class="tab-title">2. Plant Polygraph</span>
-        <span class="tab-desc">Backster 1966 galvanic leaf sensor + synth</span>
-      </button>
-      <button class="tab-btn" data-tab="eeg" onclick="switchTab('eeg')">
-        <span class="tab-title">3. Brainwave BCI</span>
-        <span class="tab-desc">Alpha/Beta focus lock & binaural audio</span>
-      </button>
-      <button class="tab-btn" data-tab="sixth-sense" onclick="switchTab('sixth-sense')">
-        <span class="tab-title">4. Habits & Contacts</span>
-        <span class="tab-desc">Save frequent contacts & daily schedule</span>
-      </button>
-    </nav>
-
-    <!-- MODULE 1: THOUGHT-TO-ACTION -->
-    <section id="panel-thought" class="panel active">
-      <div class="card">
-        <h2>Zero-Friction Thought Stream</h2>
-        <p class="lead">Speak or type in English or Hinglish. Automatically matches saved contacts, computes MRP/PTR/PTS margins, drafts WhatsApp messages, and builds calendar reminders.</p>
-
-        <div class="thought-box">
-          <input type="text" id="thoughtInput" placeholder="e.g., PTR PTS on 450 MRP or Kal subah 11 baje call Dr. Gurram" oninput="parseThoughtLive()" onkeydown="if(event.key==='Enter') commitThought()" />
-          <button class="btn btn-outline" id="micBtn" onclick="toggleVoice()">Mic Speak</button>
-          <button class="btn" onclick="commitThought()">Execute & Log</button>
-        </div>
-
-        <div class="example-chips">
-          <span class="chip" onclick="useExample('PTR PTS on 450 MRP')">"PTR PTS on 450 MRP"</span>
-          <span class="chip" onclick="useExample('Kal subah 11 baje call Dr. Gurram and send clinical update')">"Kal subah 11 baje call Dr. Gurram..."</span>
-          <span class="chip" onclick="useExample('WhatsApp Payal to check blister foil and monocarton proof today at 5 pm')">"WhatsApp Payal to check packaging proof..."</span>
-          <span class="chip" onclick="useExample('Calculate 28 percent margin on 520 MRP')">"Calculate 28 percent margin on 520 MRP"</span>
-        </div>
-
-        <!-- LIVE INSTANT INTENT PARSER -->
-        <div class="intent-preview" id="intentPreview">
-          <div class="intent-grid">
-            <div class="intent-field"><span>Detected Intent / Result</span><strong id="pIntent">Waiting for thought...</strong></div>
-            <div class="intent-field"><span>Matched Contact / Entity</span><strong id="pEntity">—</strong></div>
-            <div class="intent-field"><span>Phone Number</span><strong id="pPhone">—</strong></div>
-            <div class="intent-field"><span>Resolved Schedule</span><strong id="pTime">—</strong></div>
-          </div>
-          <div class="action-row" id="liveActionButtons"></div>
-        </div>
-
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <h3 style="font-size:0.9rem;">Executed Thought Log (<span id="taskCount">0</span>)</h3>
-          <div class="controls-bar">
-            <button class="btn btn-outline" style="padding:5px 9px; font-size:0.74rem;" onclick="exportData()">Export JSON</button>
-            <button class="btn btn-outline" style="padding:5px 9px; font-size:0.74rem;" onclick="clearThoughts()">Clear Log</button>
-          </div>
-        </div>
-        <div class="task-list" id="taskList"></div>
+    <!-- OPTIONAL AI BRAIN KEY DRAWER -->
+    <section class="card drawer" id="aiDrawer">
+      <span class="section-tag">Optional Live AI Upgrade (Free Google AI Studio Key)</span>
+      <p style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">
+        Works 100% offline without a key. To unlock live custom AI next-step reasoning on any topic in English, Hindi, or Marathi, paste a free Gemini API key below (stored only inside your phone's browser).
+      </p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <input type="password" id="apiKeyInput" placeholder="Paste Gemini API Key (AIza...)" style="flex:1; min-width:200px;" />
+        <button class="btn btn-violet" onclick="saveApiKey()">Save Key</button>
+        <button class="btn btn-outline" onclick="clearApiKey()">Use Offline Mode</button>
       </div>
     </section>
 
-    <!-- MODULE 2: PLANT POLYGRAPH & BIO-SONIFICATION -->
-    <section id="panel-plant" class="panel">
-      <div class="card">
-        <h2>Backster 1966 Plant Polygraph & Bio-Sonification</h2>
-        <p class="lead">Streams micro-changes in galvanic leaf conductance from ESP32/Arduino via Web Serial or simulates Backster's hydration, touch, proximity, and threat curves.</p>
+    <!-- QUICK CONTACTS DRAWER -->
+    <section class="card drawer" id="contactsDrawer">
+      <span class="section-tag">Saved Contacts (Auto-Linked in Next Steps)</span>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <input type="text" id="cName" placeholder="Name (e.g., Dr. Gurram or Payal)" style="flex:1; min-width:150px;" />
+        <input type="text" id="cPhone" placeholder="10-digit Mobile" style="flex:1; min-width:140px;" />
+        <button class="btn btn-emerald" onclick="saveContact()">Save</button>
+      </div>
+      <div id="contactsList" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+    </section>
 
-        <div class="metrics-row">
-          <div class="metric-box">
-            <div class="label">Leaf Conductance</div>
-            <div class="val" id="plantVal">512 µS</div>
-          </div>
-          <div class="metric-box">
-            <div class="label">Reactivity Delta</div>
-            <div class="val" id="plantDelta">+0.0%</div>
-          </div>
-          <div class="metric-box">
-            <div class="label">Detected State</div>
-            <div class="val" id="plantState" style="font-size:0.95rem;">Baseline Calm</div>
-          </div>
-          <div class="metric-box">
-            <div class="label">Synth Harmonic</div>
-            <div class="val" id="plantNote">C4 (261 Hz)</div>
-          </div>
-        </div>
+    <!-- CONTINUOUS MEMORY: UNFINISHED THOUGHT CHAINS -->
+    <section class="memory-card" id="memorySection" style="display:none;">
+      <span class="section-tag" style="color:var(--emerald);">6th Sense Memory — Resume Unfinished Next Step</span>
+      <div id="memoryList"></div>
+    </section>
 
-        <canvas id="plantCanvas"></canvas>
+    <!-- CORE THOUGHT INPUT -->
+    <section class="card">
+      <span class="section-tag">What is on your mind right now?</span>
+      <textarea id="thoughtInput" rows="2" placeholder="Type or speak any thought, problem, deal, or idea... (e.g., 'Doctor says patient complains of bitter aftertaste' or 'Vendor delaying blister foil delivery')" oninput="updateWhisper()"></textarea>
 
-        <div class="controls-bar">
-          <button class="btn" onclick="connectPlantSerial()">Connect Plant Sensor (USB)</button>
-          <button class="btn btn-emerald" id="plantAudioBtn" onclick="togglePlantAudio()">Enable Plant Music Synth</button>
-          <button class="btn btn-outline" onclick="triggerPlantStimulus('water')">Simulate: Watering</button>
-          <button class="btn btn-outline" onclick="triggerPlantStimulus('touch')">Simulate: Leaf Touch</button>
-          <button class="btn btn-outline" onclick="triggerPlantStimulus('approach')">Simulate: Approach</button>
-          <button class="btn btn-rose" onclick="triggerPlantStimulus('threat')">Simulate: Threat Spike</button>
-        </div>
+      <div class="input-controls">
+        <button class="btn" id="predictBtn" onclick="runSixthSense()">Predict Next Steps</button>
+        <button class="btn btn-outline" id="micBtn" onclick="toggleVoice()">Speak Thought</button>
+        <button class="btn btn-outline" onclick="clearThoughtBox()">Clear</button>
+      </div>
+
+      <!-- LIVE PREDICTIVE WHISPER -->
+      <div class="whisper-box" id="whisperBox">
+        <span class="whisper-label">6th Sense Whisper:</span>
+        <span class="chip" onclick="fillAndRun('Doctor feedback on tablet taste and patient compliance')">Doctor compliance feedback</span>
+        <span class="chip" onclick="fillAndRun('Vendor delaying packaging proof and dispatch')">Vendor packaging delay</span>
+        <span class="chip" onclick="fillAndRun('Chemist payment overdue while asking for new stock')">Chemist payment recovery</span>
+        <span class="chip" onclick="fillAndRun('Calculate PTR PTS and scheme margin on 480 MRP')">PTR / PTS margin math</span>
+        <span class="chip" onclick="fillAndRun('Launching a new nutraceutical brand next month')">New product launch plan</span>
       </div>
     </section>
 
-    <!-- MODULE 3: BRAINWAVE EEG BCI -->
-    <section id="panel-eeg" class="panel">
-      <div class="card">
-        <h2>Brainwave-Controlled Interface (Alpha / Beta BCI)</h2>
-        <p class="lead">Pairs with BLE EEG headbands via Web Bluetooth or runs live Alpha (8–12 Hz relaxation) and Beta (13–30 Hz focus) telemetry with stereo binaural entrainment.</p>
+    <!-- GENERATED 6TH SENSE BLUEPRINT -->
+    <section class="card blueprint" id="blueprintCard">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span class="section-tag" id="bpDomain">6th Sense Forward Projection</span>
+        <span style="font-size:0.74rem; color:var(--muted);" id="bpSource">Causal Engine</span>
+      </div>
+      <h2 style="font-size:1.05rem; margin-bottom:4px;" id="bpHeadline">—</h2>
 
-        <div class="metrics-row">
-          <div class="metric-box">
-            <div class="label">Alpha (Calm 8–12 Hz)</div>
-            <div class="val" id="alphaVal" style="color:var(--emerald);">52%</div>
-          </div>
-          <div class="metric-box">
-            <div class="label">Beta (Focus 13–30 Hz)</div>
-            <div class="val" id="betaVal" style="color:var(--violet);">48%</div>
-          </div>
-          <div class="metric-box">
-            <div class="label">Mental State</div>
-            <div class="val" id="mentalState" style="font-size:0.95rem;">Balanced Flow</div>
-          </div>
-          <div class="metric-box">
-            <div class="label">Focus Lock Progress</div>
-            <div class="val" id="focusLock">0%</div>
-          </div>
+      <div class="step-grid">
+        <div class="step-card now">
+          <span class="step-badge badge-now">Step 1 • Do Right Now (5 Min)</span>
+          <div class="step-title" id="s1Title">—</div>
+          <div class="step-detail" id="s1Detail">—</div>
         </div>
-
-        <canvas id="eegCanvas"></canvas>
-
-        <div class="slider-wrap">
-          <label for="mentalSlider" style="font-size:0.8rem; color:var(--muted);">
-            Mental State Simulator (Left = Deep Alpha Calm | Right = Beta Focus Lock)
-          </label>
-          <input type="range" id="mentalSlider" min="0" max="100" value="48" oninput="updateMentalSlider(this.value)" />
+        <div class="step-card">
+          <span class="step-badge badge-next">Step 2 • Follow-Through (24–48h)</span>
+          <div class="step-title" id="s2Title">—</div>
+          <div class="step-detail" id="s2Detail">—</div>
         </div>
-
-        <div class="controls-bar">
-          <button class="btn btn-violet" onclick="connectEEGBluetooth()">Connect BLE EEG Headband</button>
-          <button class="btn btn-emerald" id="binauralBtn" onclick="toggleBinauralAudio()">Enable Binaural Audio</button>
-          <button class="btn btn-outline" onclick="setMentalPreset(20)">Preset: Alpha Calm</button>
-          <button class="btn btn-outline" onclick="setMentalPreset(88)">Preset: Beta Focus</button>
+        <div class="step-card">
+          <span class="step-badge badge-end">Step 3 • Lock-In & Endgame</span>
+          <div class="step-title" id="s3Title">—</div>
+          <div class="step-detail" id="s3Detail">—</div>
         </div>
       </div>
-    </section>
 
-    <!-- MODULE 4: HABITS & QUICK CONTACTS -->
-    <section id="panel-sixth-sense" class="panel">
-      <div class="card">
-        <h2>Quick Contact Directory (Auto-Matched in Voice & Text)</h2>
-        <p class="lead">Save frequent doctors, chemists, or vendors here. Saying or typing their name in Thought-to-Action automatically attaches their WhatsApp and call number.</p>
+      <div class="blindspot-box">
+        <strong>6th Sense Blindspot Warning (Don't Miss This)</strong>
+        <span id="bpBlindspot">—</span>
+      </div>
 
-        <div class="thought-box">
-          <input type="text" id="contactName" placeholder="Name (e.g., Dr. Gurram or Payal)" />
-          <input type="text" id="contactPhone" placeholder="10-digit Mobile (e.g., 9876543210)" />
-          <button class="btn btn-emerald" onclick="addQuickContact()">Save Contact</button>
-        </div>
-        <div class="task-list" id="contactList" style="margin-bottom: 18px;"></div>
+      <span class="section-tag" style="margin-top:12px;">Action Checklist (Tap to Track Progress)</span>
+      <div class="checklist" id="bpChecklist"></div>
 
-        <h2>Anticipatory "Sixth Sense" Daily Schedule</h2>
-        <p class="lead">Customize the hourly actions that automatically appear in your top prediction bar throughout the day.</p>
-
-        <div class="thought-box">
-          <input type="text" id="habitLabel" placeholder="Action Title (e.g., Evening Margin & Composition Check)" />
-          <input type="text" id="habitHour" placeholder="Hour 0-23 (e.g., 20)" style="max-width:170px;" />
-          <button class="btn" onclick="addCustomHabit()">Add Habit</button>
-        </div>
-        <div class="task-list" id="habitList"></div>
+      <div class="wa-draft-box">
+        <span class="section-tag">1-Tap Ready Message / Note</span>
+        <textarea id="waDraftText" rows="2" style="margin-bottom:8px; font-size:0.84rem;"></textarea>
+        <div class="input-controls" style="margin-top:0;" id="bpActionButtons"></div>
       </div>
     </section>
   </div>
@@ -694,479 +508,548 @@
 
   <script>
     /* =========================================================================
-       STATE & PERSISTENCE (v2 TAILORED DEFAULTS)
+       STORAGE & INITIALIZATION
     ========================================================================= */
-    const STORAGE_KEYS = {
-      THOUGHTS: 'telepathic_os_thoughts_v2',
-      HABITS: 'telepathic_os_habits_v2',
-      CONTACTS: 'telepathic_os_contacts_v2'
+    const KEYS = {
+      THREADS: 'sixthsense_threads_v1',
+      CONTACTS: 'sixthsense_contacts_v1',
+      API_KEY: 'sixthsense_gemini_key_v1'
     };
 
-    const DEFAULT_HABITS = [
-      { id: 'h1', label: 'Morning Clinic & PCMC Doctor Call Route', category: 'Field Detailing', hour: 9, count: 16, lastUsed: Date.now(), actionType: 'thought', payload: 'Remind me today at 10 am to review PCMC doctor call route and visual aid' },
-      { id: 'h2', label: 'Afternoon Chemist & Stock Dispatch Follow-Up', category: 'Distribution', hour: 14, count: 13, lastUsed: Date.now(), actionType: 'thought', payload: 'WhatsApp chemist counter to confirm afternoon stock dispatch' },
-      { id: 'h3', label: 'Vendor PI, Blister & Monocarton Proof Check', category: 'Manufacturing', hour: 17, count: 12, lastUsed: Date.now(), actionType: 'thought', payload: 'WhatsApp Payal to review Proforma Invoice and packaging proof' },
-      { id: 'h4', label: 'Evening MRP / PTR / PTS & Formulation Audit', category: 'Strategy', hour: 20, count: 18, lastUsed: Date.now(), actionType: 'thought', payload: 'PTR PTS on 450 MRP' },
-      { id: 'h5', label: 'Night Plant Bio-Feedback & Alpha Wind-Down', category: 'Bio-Lab', hour: 22, count: 14, lastUsed: Date.now(), actionType: 'tab', payload: 'plant' }
-    ];
-
-    const DEFAULT_CONTACTS = [
+    let threads = JSON.parse(localStorage.getItem(KEYS.THREADS) || '[]');
+    let contacts = JSON.parse(localStorage.getItem(KEYS.CONTACTS) || 'null') || [
       { id: 'c1', name: 'Dr. Gurram', phone: '' },
-      { id: 'c2', name: 'Dr. Pratibha Chavan', phone: '' },
-      { id: 'c3', name: 'Payal', phone: '' },
-      { id: 'c4', name: 'Pro Life Chemist', phone: '' }
+      { id: 'c2', name: 'Payal', phone: '' },
+      { id: 'c3', name: 'Pro Life Chemist', phone: '' }
     ];
+    let geminiKey = localStorage.getItem(KEYS.API_KEY) || '';
+    let activeThreadId = null;
 
-    let thoughts = JSON.parse(localStorage.getItem(STORAGE_KEYS.THOUGHTS) || '[]');
-    let habits = JSON.parse(localStorage.getItem(STORAGE_KEYS.HABITS) || 'null') || DEFAULT_HABITS;
-    let contacts = JSON.parse(localStorage.getItem(STORAGE_KEYS.CONTACTS) || 'null') || DEFAULT_CONTACTS;
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEYS.THOUGHTS, JSON.stringify(thoughts));
-      localStorage.setItem(STORAGE_KEYS.HABITS, JSON.stringify(habits));
-      localStorage.setItem(STORAGE_KEYS.CONTACTS, JSON.stringify(contacts));
+    function saveAll() {
+      localStorage.setItem(KEYS.THREADS, JSON.stringify(threads));
+      localStorage.setItem(KEYS.CONTACTS, JSON.stringify(contacts));
     }
 
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.add('show');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => t.classList.remove('show'), 3000);
     }
 
-    function switchTab(tabName) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
-      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === `panel-${tabName}`));
+    function toggleDrawer(id) {
+      document.getElementById(id).classList.toggle('open');
+    }
+
+    function updateEngineBadge() {
+      const orb = document.getElementById('brainOrb');
+      const lbl = document.getElementById('engineLabel');
+      if (geminiKey) {
+        orb.classList.add('ai-active');
+        lbl.textContent = 'Live Gemini AI Brain Active • Continuous Memory';
+        document.getElementById('apiKeyInput').value = geminiKey;
+      } else {
+        orb.classList.remove('ai-active');
+        lbl.textContent = 'Offline Causal Oracle Active • Continuous Memory';
+      }
+    }
+
+    function saveApiKey() {
+      const val = document.getElementById('apiKeyInput').value.trim();
+      if (!val) return showToast('Paste a valid Gemini API key first.');
+      geminiKey = val;
+      localStorage.setItem(KEYS.API_KEY, geminiKey);
+      updateEngineBadge();
+      toggleDrawer('aiDrawer');
+      showToast('Live Gemini AI Brain activated!');
+    }
+
+    function clearApiKey() {
+      geminiKey = '';
+      localStorage.removeItem(KEYS.API_KEY);
+      document.getElementById('apiKeyInput').value = '';
+      updateEngineBadge();
+      toggleDrawer('aiDrawer');
+      showToast('Switched to instant Offline Causal Engine.');
     }
 
     /* =========================================================================
-       SIXTH SENSE PREDICTIVE ENGINE & QUICK CONTACTS
+       CONTACTS MANAGEMENT
     ========================================================================= */
-    function getActiveHour() {
-      const sim = document.getElementById('timeSimulator').value;
-      return sim === 'live' ? new Date().getHours() : parseInt(sim, 10);
-    }
-
-    function computePredictions() {
-      const currentHour = getActiveHour();
-      return habits.map(h => {
-        const hourDiff = Math.min(Math.abs(currentHour - h.hour), 24 - Math.abs(currentHour - h.hour));
-        const timeScore = Math.max(0, 100 - hourDiff * 14);
-        const freqScore = Math.min(100, h.count * 5);
-        const confidence = Math.min(99, Math.round(timeScore * 0.68 + freqScore * 0.32));
-        return { ...h, confidence };
-      }).sort((a, b) => b.confidence - a.confidence);
-    }
-
-    function renderSixthSense() {
-      const ranked = computePredictions();
-      const top3 = ranked.slice(0, 3);
-      document.getElementById('topPredictions').innerHTML = top3.map(item => `
-        <div class="ss-card" onclick="triggerHabit('${item.id}')">
-          <div>
-            <div class="ss-card-title">${escapeHtml(item.label)}</div>
-            <div class="ss-card-meta">${escapeHtml(item.category)} • Peak ~${String(item.hour).padStart(2, '0')}:00</div>
-          </div>
-          <span class="confidence-badge">${item.confidence}% Match</span>
-        </div>
-      `).join('');
-
-      document.getElementById('habitList').innerHTML = ranked.map(h => `
-        <div class="task-item">
-          <div>
-            <strong>${escapeHtml(h.label)}</strong>
-            <div class="ss-card-meta">Peak: ${String(h.hour).padStart(2, '0')}:00 • Used ${h.count}x • Match: ${h.confidence}%</div>
-          </div>
-          <div class="controls-bar">
-            <button class="btn btn-outline" style="padding:5px 9px; font-size:0.74rem;" onclick="triggerHabit('${h.id}')">Run</button>
-            <button class="btn btn-rose" style="padding:5px 9px; font-size:0.74rem;" onclick="deleteHabit('${h.id}')">×</button>
-          </div>
-        </div>
-      `).join('');
-
-      document.getElementById('contactList').innerHTML = contacts.map(c => `
-        <div class="task-item">
-          <div>
-            <strong>${escapeHtml(c.name)}</strong>
-            <div class="ss-card-meta">${c.phone ? escapeHtml(c.phone) : 'No number saved yet'}</div>
-          </div>
-          <div class="controls-bar">
-            <button class="btn btn-outline" style="padding:5px 9px; font-size:0.74rem;" onclick="useExample('WhatsApp ${escapeHtml(c.name)} regarding today update')">Use</button>
-            <button class="btn btn-rose" style="padding:5px 9px; font-size:0.74rem;" onclick="deleteContact('${c.id}')">×</button>
-          </div>
-        </div>
+    function renderContacts() {
+      const el = document.getElementById('contactsList');
+      el.innerHTML = contacts.map(c => `
+        <span class="chip" onclick="insertContactName('${escapeHtml(c.name)}')">
+          ${escapeHtml(c.name)} ${c.phone ? '(' + escapeHtml(c.phone) + ')' : ''}
+          <strong style="color:var(--rose); margin-left:6px;" onclick="event.stopPropagation(); deleteContact('${c.id}')">×</strong>
+        </span>
       `).join('');
     }
 
-    function triggerHabit(id) {
-      const h = habits.find(x => x.id === id);
-      if (!h) return;
-      h.count += 1;
-      h.lastUsed = Date.now();
-      saveState();
-      renderSixthSense();
-
-      if (h.actionType === 'tab') {
-        switchTab(h.payload);
-        showToast(`Opened: ${h.label}`);
-      } else {
-        switchTab('thought');
-        document.getElementById('thoughtInput').value = h.payload;
-        parseThoughtLive();
-        showToast(`Loaded: ${h.label}`);
-      }
-    }
-
-    function addCustomHabit() {
-      const label = document.getElementById('habitLabel').value.trim();
-      const hourRaw = parseInt(document.getElementById('habitHour').value, 10);
-      if (!label) return showToast('Enter an action title first.');
-      const hour = (!isNaN(hourRaw) && hourRaw >= 0 && hourRaw <= 23) ? hourRaw : new Date().getHours();
-      habits.push({
-        id: 'h_' + Date.now(),
-        label,
-        category: 'Custom',
-        hour,
-        count: 6,
-        lastUsed: Date.now(),
-        actionType: 'thought',
-        payload: label
-      });
-      document.getElementById('habitLabel').value = '';
-      document.getElementById('habitHour').value = '';
-      saveState();
-      renderSixthSense();
-      showToast('Added to Sixth Sense schedule.');
-    }
-
-    function deleteHabit(id) {
-      habits = habits.filter(h => h.id !== id);
-      saveState();
-      renderSixthSense();
-    }
-
-    function addQuickContact() {
-      const name = document.getElementById('contactName').value.trim();
-      const phone = document.getElementById('contactPhone').value.replace(/\D/g, '');
-      if (!name) return showToast('Enter a contact name.');
+    function saveContact() {
+      const name = document.getElementById('cName').value.trim();
+      const phone = document.getElementById('cPhone').value.replace(/\D/g, '');
+      if (!name) return showToast('Enter a name.');
       const existing = contacts.find(c => c.name.toLowerCase() === name.toLowerCase());
-      if (existing) {
-        existing.phone = phone;
-      } else {
-        contacts.unshift({ id: 'c_' + Date.now(), name, phone });
-      }
-      document.getElementById('contactName').value = '';
-      document.getElementById('contactPhone').value = '';
-      saveState();
-      renderSixthSense();
-      showToast(`Saved ${name} to Quick Contacts.`);
+      if (existing) existing.phone = phone;
+      else contacts.unshift({ id: 'c_' + Date.now(), name, phone });
+      document.getElementById('cName').value = '';
+      document.getElementById('cPhone').value = '';
+      saveAll();
+      renderContacts();
+      showToast(`Saved ${name}.`);
     }
 
     function deleteContact(id) {
       contacts = contacts.filter(c => c.id !== id);
-      saveState();
-      renderSixthSense();
+      saveAll();
+      renderContacts();
     }
 
-    document.getElementById('timeSimulator').addEventListener('change', renderSixthSense);
+    function insertContactName(name) {
+      const box = document.getElementById('thoughtInput');
+      box.value = (box.value + ' ' + name).trim();
+      updateWhisper();
+    }
 
     /* =========================================================================
-       THOUGHT-TO-ACTION VOICE & NLP PARSER (ENGLISH + HINGLISH + PHARMA MATH)
+       LIVE PREDICTIVE WHISPER (ANTICIPATES AS YOU TYPE)
     ========================================================================= */
-    let currentParsed = null;
+    const WHISPER_BANK = [
+      { keys: ['doc', 'clinic', 'patient', 'taste', 'prescri', 'feedback'], text: 'Doctor feedback on formulation taste & patient compliance' },
+      { keys: ['vend', 'vatave', 'pack', 'foil', 'box', 'proof', 'pi', 'manuf'], text: 'Vendor delaying packaging proof and batch dispatch' },
+      { keys: ['chem', 'dist', 'pay', 'due', 'bill', 'stock', 'order'], text: 'Chemist payment overdue while requesting fresh stock' },
+      { keys: ['mrp', 'ptr', 'pts', 'margin', 'calc', 'rate', 'scheme'], text: 'Calculate PTR, PTS and 10+1 scheme margin on 450 MRP' },
+      { keys: ['launch', 'new', 'brand', 'trademark', 'fssai', 'name'], text: 'Launch checklist for a new nutraceutical brand' },
+      { keys: ['team', 'staff', 'boy', 'route', 'call', 'visit'], text: 'Plan high-yield daily field call route and follow-ups' },
+      { keys: ['sleep', 'gut', 'yogurt', 'ferment', 'stress', 'tired'], text: 'Reset gut-brain recovery and deep sleep protocol' },
+      { keys: ['family', 'wife', 'daughter', 'trip', 'dinner', 'gift'], text: 'Organize stress-free family outing and checklist' }
+    ];
 
-    function useExample(text) {
-      switchTab('thought');
+    function updateWhisper() {
+      const q = document.getElementById('thoughtInput').value.toLowerCase().trim();
+      const box = document.getElementById('whisperBox');
+      if (q.length < 2) {
+        box.innerHTML = `
+          <span class="whisper-label">6th Sense Whisper:</span>
+          <span class="chip" onclick="fillAndRun('Doctor feedback on tablet taste and patient compliance')">Doctor compliance feedback</span>
+          <span class="chip" onclick="fillAndRun('Vendor delaying packaging proof and dispatch')">Vendor packaging delay</span>
+          <span class="chip" onclick="fillAndRun('Chemist payment overdue while asking for new stock')">Chemist payment recovery</span>
+          <span class="chip" onclick="fillAndRun('Calculate PTR PTS and scheme margin on 480 MRP')">PTR / PTS margin math</span>
+        `;
+        return;
+      }
+
+      const matches = WHISPER_BANK.filter(w => w.keys.some(k => q.includes(k) || k.startsWith(q)));
+      if (matches.length) {
+        box.innerHTML = `<span class="whisper-label">Did you mean:</span>` + matches.slice(0, 3).map(m =>
+          `<span class="chip" style="border-color:var(--accent); color:#f8fafc;" onclick="fillAndRun('${escapeHtml(m.text)}')">${escapeHtml(m.text)}</span>`
+        ).join('');
+      }
+    }
+
+    function fillAndRun(text) {
       document.getElementById('thoughtInput').value = text;
-      parseThoughtLive();
+      runSixthSense();
     }
 
-    function formatIndianPhone(rawDigits) {
-      if (!rawDigits) return '';
-      if (rawDigits.length === 10) return '91' + rawDigits;
-      return rawDigits;
+    function clearThoughtBox() {
+      document.getElementById('thoughtInput').value = '';
+      updateWhisper();
     }
 
-    function parseThought(raw) {
-      const text = raw.trim();
-      if (!text) return null;
-
-      // 1. Pharma MRP -> PTR (20% retailer) -> PTS (10% stockist) Calculator
-      const ptrMatch = text.match(/(?:ptr|pts|pharma\s*margin)\s*(?:on|of|for)?\s*(\d+(?:\.\d+)?)/i);
-      if (ptrMatch) {
-        const mrp = parseFloat(ptrMatch[1]);
-        const ptr = (mrp * 0.80).toFixed(2);
-        const pts = (parseFloat(ptr) * 0.90).toFixed(2);
-        return {
-          raw: text,
-          intent: `MRP ₹${mrp} → PTR ₹${ptr} (20%) → PTS ₹${pts} (10%)`,
-          entity: `MRP ₹${mrp}`,
-          phone: '',
-          dateObj: new Date(),
-          timeLabel: 'Pharma Trade Structure',
-          whatsappText: `Rate Structure for MRP ₹${mrp}: PTR = ₹${ptr} | PTS = ₹${pts}`
-        };
-      }
-
-      // 2. General Percentage Margin / Discount Calculator
-      const marginMatch = text.match(/(\d+(?:\.\d+)?)\s*(?:%|percent)\s*(?:margin|off|discount)?\s*(?:on|of)\s*(\d+(?:\.\d+)?)/i);
-      if (marginMatch) {
-        const pct = parseFloat(marginMatch[1]);
-        const base = parseFloat(marginMatch[2]);
-        const profit = ((base * pct) / 100).toFixed(2);
-        const net = (base - profit).toFixed(2);
-        return {
-          raw: text,
-          intent: `${pct}% of ₹${base} = ₹${profit} (Net: ₹${net})`,
-          entity: `Base ₹${base} @ ${pct}%`,
-          phone: '',
-          dateObj: new Date(),
-          timeLabel: 'Instant Calculation',
-          whatsappText: `Calculation on ₹${base} at ${pct}%: Margin = ₹${profit}, Net = ₹${net}`
-        };
-      }
-
-      // 3. Match Saved Quick Contact first, then fallback to regex entity
-      let entity = 'General Contact';
-      let phone = '';
-      const lowerText = text.toLowerCase();
+    /* =========================================================================
+       CAUSAL DECISION GRAPH (OFFLINE 6TH SENSE ENGINE)
+    ========================================================================= */
+    function matchContactInText(text) {
+      const lower = text.toLowerCase();
       for (const c of contacts) {
-        if (lowerText.includes(c.name.toLowerCase())) {
-          entity = c.name;
-          if (c.phone) phone = c.phone;
-          break;
-        }
+        if (lower.includes(c.name.toLowerCase())) return c;
       }
-
       const phoneMatch = text.match(/(?:\+?\d[\d\s-]{8,13}\d)/);
-      if (phoneMatch) {
-        phone = phoneMatch[0].replace(/[\s-]/g, '');
-      }
-
-      if (entity === 'General Contact') {
-        const personMatch = text.match(/(?:call|whatsapp|message|text|meet|with|to)\s+((?:Dr\.?\s+)?[A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)?)/);
-        if (personMatch) entity = personMatch[1].trim();
-      }
-
-      // 4. English + Hinglish Date & Time Extraction
-      const targetDate = new Date();
-      let hasExplicitTime = false;
-
-      if (/\b(tomorrow|kal)\b/i.test(text)) {
-        targetDate.setDate(targetDate.getDate() + 1);
-      } else {
-        const days = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
-        days.forEach((d, idx) => {
-          if (new RegExp(`\\b${d}\\b`, 'i').test(text)) {
-            const diff = (idx - targetDate.getDay() + 7) % 7 || 7;
-            targetDate.setDate(targetDate.getDate() + diff);
-          }
-        });
-      }
-
-      const timeMatch = text.match(/\b(?:at\s+|subah\s+|shaam\s+)?(\d{1,2})(?::(\d{2}))?\s*(am|pm|baje)?\b/i);
-      if (timeMatch && !(phone && timeMatch[0].length > 5)) {
-        let hrs = parseInt(timeMatch[1], 10);
-        const mins = timeMatch[2] ? parseInt(timeMatch[2], 10) : 0;
-        const meridiem = timeMatch[3] ? timeMatch[3].toLowerCase() : null;
-        const isEveningHinglish = /\b(shaam|raat)\b/i.test(text);
-        const isMorningHinglish = /\bsubah\b/i.test(text);
-
-        if ((meridiem === 'pm' || isEveningHinglish) && hrs < 12) hrs += 12;
-        if ((meridiem === 'am' || isMorningHinglish) && hrs === 12) hrs = 0;
-        if (!meridiem && !isMorningHinglish && !isEveningHinglish && hrs >= 1 && hrs <= 7) hrs += 12;
-
-        if (hrs >= 0 && hrs <= 23) {
-          targetDate.setHours(hrs, mins, 0, 0);
-          hasExplicitTime = true;
-        }
-      }
-
-      // 5. Intent Classification
-      let intent = 'Actionable Note & Reminder';
-      if (/\b(whatsapp|message|text|send|bhejo)\b/i.test(text)) intent = 'WhatsApp Follow-Up';
-      else if (/\b(call|phone|ring|dial|karo)\b/i.test(text)) intent = 'Phone Call + Alert';
-      else if (/\b(schedule|meeting|remind|appointment)\b/i.test(text)) intent = 'Calendar Reminder (.ics)';
-
-      const cleanMsg = text.replace(/^(remind me|please|can you|kal|aaj)\s+/i, '');
-      const timeLabel = hasExplicitTime
-        ? targetDate.toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
-        : 'Today';
-
+      const nameMatch = text.match(/(?:call|whatsapp|meet|with|to|from)\s+((?:Dr\.?\s+)?[A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)?)/);
       return {
-        raw: text,
-        intent,
-        entity,
-        phone,
-        dateObj: targetDate,
-        timeLabel,
-        whatsappText: `Hi ${entity !== 'General Contact' ? entity : ''}, following up regarding: ${cleanMsg}`.trim()
+        name: nameMatch ? nameMatch[1].trim() : '',
+        phone: phoneMatch ? phoneMatch[0].replace(/[\s-]/g, '') : ''
       };
     }
 
-    function parseThoughtLive() {
-      const val = document.getElementById('thoughtInput').value;
-      currentParsed = parseThought(val);
+    function buildOfflinePrediction(raw) {
+      const text = raw.trim();
+      const lower = text.toLowerCase();
+      const contact = matchContactInText(text);
+      const targetName = contact.name || 'Partner';
 
-      if (!currentParsed) {
-        document.getElementById('pIntent').textContent = 'Waiting for thought...';
-        document.getElementById('pEntity').textContent = '—';
-        document.getElementById('pPhone').textContent = '—';
-        document.getElementById('pTime').textContent = '—';
-        document.getElementById('liveActionButtons').innerHTML = '';
-        return;
+      // 1. Pharma MRP / PTR / PTS / Margin Math
+      const numMatch = text.match(/(\d+(?:\.\d+)?)/g);
+      if (/\b(ptr|pts|mrp|margin|scheme|calc|rate)\b/i.test(lower) && numMatch) {
+        const mrp = parseFloat(numMatch[numMatch.length - 1]);
+        const ptr = (mrp * 0.80).toFixed(2);
+        const pts = (parseFloat(ptr) * 0.90).toFixed(2);
+        const scheme10Plus1 = (parseFloat(pts) * (10 / 11)).toFixed(2);
+        return {
+          domain: 'Commercial Trade & Margin Math',
+          headline: `Trade Structure for MRP ₹${mrp}: PTR ₹${ptr} | PTS ₹${pts}`,
+          step1Title: `Quote PTR ₹${ptr} & PTS ₹${pts}`,
+          step1Detail: `Standard 20% retailer margin gives PTR ₹${ptr}; 10% stockist margin sets PTS at ₹${pts}.`,
+          step2Title: 'Anchor Volume with 10+1 Bonus Scheme',
+          step2Detail: `Offering 10+1 free drops effective stockist landing cost to ₹${scheme10Plus1} without cutting invoice rate.`,
+          step3Title: 'Lock Repeat Order Cycle',
+          step3Detail: 'Confirm minimum 20-box opening slab and set a 15-day replenishment reminder.',
+          blindspot: 'Never discount the base PTS invoice rate directly—once lowered, stockists treat it as permanent. Always use bonus units (10+1) to protect brand MRP value.',
+          checklist: [
+            `Verify GST slab (5% pharma vs 18% nutraceutical) on ₹${mrp} MRP`,
+            `Send PTR ₹${ptr} / PTS ₹${pts} rate card on WhatsApp`,
+            'Log agreed scheme slab before billing'
+          ],
+          whatsapp: `Rate structure for MRP ₹${mrp}: PTR = ₹${ptr} | PTS = ₹${pts} (10+1 scheme effective landing ₹${scheme10Plus1}). Let me know your opening box requirement.`,
+          phone: contact.phone
+        };
       }
 
-      document.getElementById('pIntent').textContent = currentParsed.intent;
-      document.getElementById('pEntity').textContent = currentParsed.entity;
-      document.getElementById('pPhone').textContent = currentParsed.phone || 'Not saved (add in Tab 4)';
-      document.getElementById('pTime').textContent = currentParsed.timeLabel;
-
-      const waDigits = formatIndianPhone(currentParsed.phone.replace(/\D/g, ''));
-      const waUrl = waDigits
-        ? `https://wa.me/${waDigits}?text=${encodeURIComponent(currentParsed.whatsappText)}`
-        : `https://wa.me/?text=${encodeURIComponent(currentParsed.whatsappText)}`;
-
-      let btns = `<a class="btn btn-emerald" href="${waUrl}" target="_blank" rel="noopener">Open WhatsApp Ready</a>`;
-      btns += `<button class="btn btn-outline" onclick="downloadICS()">Calendar (.ics)</button>`;
-      if (currentParsed.phone) {
-        btns += `<a class="btn btn-outline" href="tel:${currentParsed.phone}">Call ${escapeHtml(currentParsed.phone)}</a>`;
+      // 2. Doctor / Clinical Compliance / Formulation Feedback
+      if (/\b(doc|doctor|clinic|patient|taste|compliance|prescri|hospital|gynec|onco)\b/i.test(lower)) {
+        return {
+          domain: 'Clinical Detailing & Prescriber Retention',
+          headline: `Turn ${contact.name || 'Doctor'} Feedback into Prescription Loyalty`,
+          step1Title: 'Acknowledge Within 2 Hours',
+          step1Detail: `Thank ${contact.name || 'the doctor'} specifically for the clinical observation—doctors value companies that listen faster than big pharma.`,
+          step2Title: 'Separate Molecule Science from Excipient Fix',
+          step2Detail: 'Reaffirm the active bioavailable salt efficacy while noting coating/flavor optimization for patient comfort.',
+          step3Title: 'Close the Loop in Clinic Within 10 Days',
+          step3Detail: 'Follow up with a concise clinical rationale card and check counter availability at the attached pharmacy.',
+          blindspot: 'Do not argue defensively if a pharmacist or patient reports odor/aftertaste—validate it immediately, advise taking after meals with water, and verify nearby chemist stock so prescriptions do not bounce.',
+          checklist: [
+            `Send appreciative follow-up message to ${contact.name || 'the doctor'}`,
+            'Check attached hospital/clinic counter stock availability',
+            'Schedule 10-day in-clinic follow-up visit'
+          ],
+          whatsapp: `Good day ${contact.name || 'Doctor'}, thank you for sharing your valuable clinical feedback. Patient compliance is our top priority—we are incorporating this input immediately and ensuring seamless stock at your attached pharmacy.`,
+          phone: contact.phone
+        };
       }
-      document.getElementById('liveActionButtons').innerHTML = btns;
+
+      // 3. Vendor / Packaging / Manufacturing / Proofing
+      if (/\b(vendor|vatave|pack|foil|blister|carton|proof|pi|print|batch|manuf|delay)\b/i.test(lower)) {
+        return {
+          domain: 'Contract Manufacturing & Packaging Control',
+          headline: `Unblock ${targetName} Dispatch & Lock Artwork Specs`,
+          step1Title: 'Demand Exact Milestone Timestamp Today',
+          step1Detail: 'Ask for photo/PDF proof of cylinder/foil status and exact dispatch date rather than a vague "soon".',
+          step2Title: 'Audit Critical Print & Composition Lines',
+          step2Detail: 'Verify elemental vs. salt weights, FSSAI/license number, batch/MRP block, and 10x1x10 monocarton dimensions.',
+          step3Title: 'Confirm Transporter LR & Transit ETA',
+          step3Detail: 'Collect Lorry Receipt (LR) copy the evening of dispatch to pre-book chemist/distributor orders.',
+          blindspot: 'Never approve a packaging PDF on a small phone screen without zooming 200% on ingredient dosages, spelling, and veg/non-veg symbol—a single typo locks an entire foil cylinder.',
+          checklist: [
+            'Zoom-check ingredient quantities & spellings on latest proof',
+            'Confirm foil & monocarton readiness dates separately',
+            'Request dispatch LR number immediately upon loading'
+          ],
+          whatsapp: `Hi ${targetName}, please share the updated status and exact timeline for the packaging proof & batch dispatch today so we can align our field launch schedule.`,
+          phone: contact.phone
+        };
+      }
+
+      // 4. Chemist / Distributor / Payment Recovery / Stock
+      if (/\b(chemist|dist|payment|overdue|bill|stock|order|credit|recovery)\b/i.test(lower)) {
+        return {
+          domain: 'Distribution Cashflow & Stock Rotation',
+          headline: `Recover Payment from ${targetName} Without Losing Shelf Space`,
+          step1Title: 'Link Next Dispatch to Partial Clearance',
+          step1Detail: 'Politely confirm the fresh order is ready while requesting clearance of the oldest pending bill first.',
+          step2Title: 'Verify Secondary Movement at Counter',
+          step2Detail: 'Check if slow-moving boxes need prescription push at nearby clinics so the chemist feels supported.',
+          step3Title: 'Automate 21-Day Credit Discipline',
+          step3Detail: 'Send ledger statement on WhatsApp 3 days before due date to stay top-of-mind.',
+          blindspot: 'If a chemist holds overdue payment and still asks for urgent stock, never ship 100% on open credit—release fresh boxes against a same-day UPI/cheque of at least the previous invoice amount.',
+          checklist: [
+            'Check exact pending invoice number & days overdue',
+            'Send polite ledger + fresh order confirmation on WhatsApp',
+            'Visit nearby prescriber to accelerate counter liquidation'
+          ],
+          whatsapp: `Hi ${targetName}, your fresh stock requirement is noted. Kindly arrange clearance of the pending invoice today so we can release the new dispatch smoothly.`,
+          phone: contact.phone
+        };
+      }
+
+      // 5. New Product Launch / Formulation / Regulatory
+      if (/\b(launch|new|brand|trademark|fssai|formul|product|patent)\b/i.test(lower)) {
+        return {
+          domain: 'New Brand Formulation & Go-To-Market',
+          headline: `De-Risk & Execute Your New Launch Sequence`,
+          step1Title: 'Lock Trademark Class & Regulatory Category First',
+          step1Detail: 'Check phonetic conflicts in Class 5 (pharma/nutra) before ordering a single print run.',
+          step2Title: 'Finalize Bioavailable Salt Spec & COGS',
+          step2Detail: 'Confirm elemental active dosages, excipient compatibility, and target MRP/PTS margin before paying PI advance.',
+          step3Title: 'Seed Top 15 Core Prescribers on Day 1',
+          step3Detail: 'Prepare a 1-page mechanism visual aid and place initial 3-box starter packs at each doctor’s counter.',
+          blindspot: 'Printing cartons before trademark clearance and stability/label sign-off is the #1 sunk-cost trap. Lock IP + label text first, print second.',
+          checklist: [
+            'Verify brand name phonetic availability in Class 5',
+            'Audit elemental vs compound weights on manufacturer COA/PI',
+            'List top 15 target doctors & counters for Day-1 placement'
+          ],
+          whatsapp: `Quick launch checklist: 1) Class 5 trademark check, 2) Elemental composition & PI lock, 3) Visual aid + top 15 counter seeding plan.`,
+          phone: contact.phone
+        };
+      }
+
+      // 6. Universal Smart Forward-Chaining Fallback for ANY arbitrary thought
+      const cleanThought = text.charAt(0).toUpperCase() + text.slice(1);
+      return {
+        domain: 'Strategic Next-Step Projection',
+        headline: `Forward Action Plan: "${cleanThought.slice(0, 58)}${cleanThought.length > 58 ? '...' : ''}"`,
+        step1Title: 'Isolate the Single Bottleneck Right Now',
+        step1Detail: `Identify the one person, number, or decision needed to move "${cleanThought}" forward in the next 10 minutes.`,
+        step2Title: 'Send a Clear, Time-Bound Commitment',
+        step2Detail: 'Put the next step in writing (WhatsApp or calendar) with a specific deadline instead of keeping it in memory.',
+        step3Title: 'Review Outcome & Lock Next Milestone',
+        step3Detail: 'Check completion within 24 hours and immediately define the follow-up trigger.',
+        blindspot: 'Thoughts stall when they stay broad. Narrow the next action down to a single 5-minute message, call, or calculation before moving to anything else.',
+        checklist: [
+          'Define the exact 5-minute opening move',
+          'Send written confirmation or set calendar alert',
+          'Verify completion tomorrow at the same hour'
+        ],
+        whatsapp: `Hi${contact.name ? ' ' + contact.name : ''}, following up on: ${text}`,
+        phone: contact.phone
+      };
     }
 
-    function commitThought() {
-      if (!currentParsed) return showToast('Speak or type a thought first.');
-      thoughts.unshift({
-        id: 't_' + Date.now(),
-        ...currentParsed,
+    /* =========================================================================
+       OPTIONAL LIVE GEMINI AI BRAIN (gemini-3.8-flash)
+    ========================================================================= */
+    async function fetchAIPrediction(thoughtText) {
+      const contact = matchContactInText(thoughtText);
+      const prompt = `You are a razor-sharp "6th Sense" strategic advisor for a pharmaceutical/nutraceutical entrepreneur and hands-on problem solver in Pune, India.
+Analyze this raw thought and predict the exact forward chain of steps:
+"${thoughtText}"
+
+Return ONLY valid JSON with these exact keys (no markdown fences):
+{
+  "domain": "2-4 word category",
+  "headline": "Crisp 1-line strategic summary",
+  "step1Title": "Immediate 5-minute action title",
+  "step1Detail": "Concrete 1-sentence instruction",
+  "step2Title": "24-48 hour follow-through title",
+  "step2Detail": "Concrete 1-sentence instruction",
+  "step3Title": "Final lock-in / endgame title",
+  "step3Detail": "Concrete 1-sentence instruction",
+  "blindspot": "Sharp 1-2 sentence warning about the hidden trap people miss in this exact situation",
+  "checklist": ["Actionable checkbox 1", "Actionable checkbox 2", "Actionable checkbox 3"],
+  "whatsapp": "Ready-to-send concise WhatsApp message for ${contact.name || 'the recipient'}"
+}`;
+
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(geminiKey)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { temperature: 0.4 }
+        })
+      });
+
+      if (!res.ok) throw new Error('API Error');
+      const data = await res.json();
+      const rawReply = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      const cleaned = rawReply.replace(/```json|```/gi, '').trim();
+      const parsed = JSON.parse(cleaned);
+      parsed.phone = contact.phone;
+      return parsed;
+    }
+
+    /* =========================================================================
+       EXECUTION & CONTINUOUS MEMORY THREADS
+    ========================================================================= */
+    async function runSixthSense() {
+      const raw = document.getElementById('thoughtInput').value.trim();
+      if (!raw) return showToast('Type or speak a thought first.');
+
+      const btn = document.getElementById('predictBtn');
+      btn.textContent = geminiKey ? 'Thinking Ahead...' : 'Predicting...';
+      btn.disabled = true;
+
+      let plan = null;
+      let sourceLabel = 'Causal Decision Engine';
+
+      if (geminiKey) {
+        try {
+          plan = await fetchAIPrediction(raw);
+          sourceLabel = 'Gemini 3.8 Flash AI Brain';
+        } catch (e) {
+          plan = buildOfflinePrediction(raw);
+          sourceLabel = 'Offline Causal Fallback';
+          showToast('AI unreachable—used instant Offline Engine.');
+        }
+      } else {
+        plan = buildOfflinePrediction(raw);
+      }
+
+      btn.textContent = 'Predict Next Steps';
+      btn.disabled = false;
+
+      const thread = {
+        id: 'th_' + Date.now(),
+        thought: raw,
+        source: sourceLabel,
+        plan,
+        checks: plan.checklist.map(() => false),
         createdAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-      });
+      };
 
-      const hr = new Date().getHours();
-      habits.push({
-        id: 'h_' + Date.now(),
-        label: currentParsed.raw.slice(0, 46) + (currentParsed.raw.length > 46 ? '...' : ''),
-        category: 'Learned Thought',
-        hour: hr,
-        count: 4,
-        lastUsed: Date.now(),
-        actionType: 'thought',
-        payload: currentParsed.raw
-      });
-      if (habits.length > 14) habits.shift();
-
-      saveState();
-      renderThoughts();
-      renderSixthSense();
-      document.getElementById('thoughtInput').value = '';
-      parseThoughtLive();
-      showToast('Logged & learned by Sixth Sense.');
+      threads.unshift(thread);
+      if (threads.length > 10) threads.pop();
+      saveAll();
+      renderMemory();
+      displayThread(thread.id);
     }
 
-    function renderThoughts() {
-      document.getElementById('taskCount').textContent = thoughts.length;
-      const list = document.getElementById('taskList');
-      if (!thoughts.length) {
-        list.innerHTML = `<div class="ss-card-meta">No thoughts logged yet. Tap any chip above or speak into the mic.</div>`;
+    function displayThread(id) {
+      const thread = threads.find(t => t.id === id);
+      if (!thread) return;
+      activeThreadId = id;
+      const p = thread.plan;
+
+      document.getElementById('bpDomain').textContent = p.domain;
+      document.getElementById('bpSource').textContent = thread.source;
+      document.getElementById('bpHeadline').textContent = p.headline;
+      document.getElementById('s1Title').textContent = p.step1Title;
+      document.getElementById('s1Detail').textContent = p.step1Detail;
+      document.getElementById('s2Title').textContent = p.step2Title;
+      document.getElementById('s2Detail').textContent = p.step2Detail;
+      document.getElementById('s3Title').textContent = p.step3Title;
+      document.getElementById('s3Detail').textContent = p.step3Detail;
+      document.getElementById('bpBlindspot').textContent = p.blindspot;
+      document.getElementById('waDraftText').value = p.whatsapp || '';
+
+      renderChecklist(thread);
+      renderActionButtons(thread);
+
+      const card = document.getElementById('blueprintCard');
+      card.classList.add('visible');
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function renderChecklist(thread) {
+      const box = document.getElementById('bpChecklist');
+      box.innerHTML = thread.plan.checklist.map((item, idx) => {
+        const done = thread.checks[idx];
+        return `
+          <label class="check-row ${done ? 'done' : ''}">
+            <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleCheck('${thread.id}', ${idx})" />
+            <span>${escapeHtml(item)}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function toggleCheck(threadId, idx) {
+      const t = threads.find(x => x.id === threadId);
+      if (!t) return;
+      t.checks[idx] = !t.checks[idx];
+      saveAll();
+      renderChecklist(t);
+      renderMemory();
+      if (t.checks.every(Boolean)) {
+        showToast('All next steps completed! Thread closed.');
+      }
+    }
+
+    function renderActionButtons(thread) {
+      const digits = (thread.plan.phone || '').replace(/\D/g, '');
+      const intl = digits.length === 10 ? '91' + digits : digits;
+      let html = `<button class="btn btn-emerald" onclick="sendWhatsAppDraft('${intl}')">Send on WhatsApp</button>`;
+      html += `<button class="btn btn-outline" onclick="downloadReminder('${thread.id}')">Set Calendar Alert (.ics)</button>`;
+      if (digits) {
+        html += `<a class="btn btn-outline" href="tel:${digits}">Call ${escapeHtml(digits)}</a>`;
+      }
+      document.getElementById('bpActionButtons').innerHTML = html;
+    }
+
+    function sendWhatsAppDraft(intlPhone) {
+      const msg = document.getElementById('waDraftText').value.trim();
+      const url = intlPhone
+        ? `https://wa.me/${intlPhone}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener');
+    }
+
+    function downloadReminder(threadId) {
+      const t = threads.find(x => x.id === threadId);
+      if (!t) return;
+      const start = new Date(Date.now() + 3600000); // 1 hour from now
+      const end = new Date(start.getTime() + 1800000);
+      const pad = n => String(n).padStart(2, '0');
+      const fmt = d => `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`;
+      const ics = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//6th Sense//EN', 'BEGIN:VEVENT',
+        `UID:${Date.now()}@6thsense`, `DTSTAMP:${fmt(new Date())}`,
+        `DTSTART:${fmt(start)}`, `DTEND:${fmt(end)}`,
+        `SUMMARY:Next Step: ${t.plan.step1Title}`,
+        `DESCRIPTION:${t.thought} | ${t.plan.step1Detail}`,
+        'END:VEVENT', 'END:VCALENDAR'
+      ].join('\r\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+      a.download = '6th-sense-next-step.ics';
+      a.click();
+    }
+
+    function renderMemory() {
+      const active = threads.filter(t => !t.checks.every(Boolean));
+      const sec = document.getElementById('memorySection');
+      const list = document.getElementById('memoryList');
+      if (!active.length) {
+        sec.style.display = 'none';
         return;
       }
-      list.innerHTML = thoughts.map(t => {
-        const waDigits = formatIndianPhone((t.phone || '').replace(/\D/g, ''));
-        const waUrl = waDigits
-          ? `https://wa.me/${waDigits}?text=${encodeURIComponent(t.whatsappText)}`
-          : `https://wa.me/?text=${encodeURIComponent(t.whatsappText)}`;
+      sec.style.display = 'block';
+      list.innerHTML = active.slice(0, 3).map(t => {
+        const nextIdx = t.checks.findIndex(c => !c);
+        const nextTask = t.plan.checklist[nextIdx] || t.plan.step1Title;
         return `
-          <div class="task-item">
-            <div>
-              <strong>${escapeHtml(t.raw)}</strong>
-              <div class="ss-card-meta">${escapeHtml(t.intent)} • ${escapeHtml(t.timeLabel)} • ${escapeHtml(t.createdAt)}</div>
+          <div class="memory-item">
+            <div style="cursor:pointer;" onclick="displayThread('${t.id}')">
+              <div style="font-size:0.84rem; font-weight:600;">${escapeHtml(t.thought)}</div>
+              <div style="font-size:0.73rem; color:var(--emerald);">Next Up: ${escapeHtml(nextTask)}</div>
             </div>
-            <div class="controls-bar">
-              <a class="btn btn-emerald" style="padding:5px 9px; font-size:0.74rem;" href="${waUrl}" target="_blank" rel="noopener">WhatsApp</a>
-              <button class="btn btn-outline" style="padding:5px 9px; font-size:0.74rem;" onclick="downloadICSById('${t.id}')">.ics</button>
-              <button class="btn btn-rose" style="padding:5px 9px; font-size:0.74rem;" onclick="deleteThought('${t.id}')">×</button>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-outline" style="padding:5px 9px; font-size:0.73rem;" onclick="displayThread('${t.id}')">Open</button>
+              <button class="btn btn-rose" style="padding:5px 9px; font-size:0.73rem;" onclick="dismissThread('${t.id}')">×</button>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    function deleteThought(id) {
-      thoughts = thoughts.filter(t => t.id !== id);
-      saveState();
-      renderThoughts();
+    function dismissThread(id) {
+      threads = threads.filter(t => t.id !== id);
+      saveAll();
+      renderMemory();
     }
 
-    function clearThoughts() {
-      thoughts = [];
-      saveState();
-      renderThoughts();
-    }
-
-    function downloadICS(obj = currentParsed) {
-      if (!obj) return;
-      const dt = new Date(obj.dateObj);
-      const pad = n => String(n).padStart(2, '0');
-      const fmt = d => `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`;
-      const end = new Date(dt.getTime() + 30 * 60000);
-      const ics = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//Telepathic OS//EN',
-        'BEGIN:VEVENT',
-        `UID:${Date.now()}@telepathic-os`,
-        `DTSTAMP:${fmt(new Date())}`,
-        `DTSTART:${fmt(dt)}`,
-        `DTEND:${fmt(end)}`,
-        `SUMMARY:${obj.intent} - ${obj.entity}`,
-        `DESCRIPTION:${obj.raw}`,
-        'END:VEVENT',
-        'END:VCALENDAR'
-      ].join('\r\n');
-      const blob = new Blob([ics], { type: 'text/calendar' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'telepathic-reminder.ics';
-      a.click();
-    }
-
-    function downloadICSById(id) {
-      const t = thoughts.find(x => x.id === id);
-      if (t) downloadICS(t);
-    }
-
-    function exportData() {
-      const blob = new Blob([JSON.stringify({ thoughts, habits, contacts }, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'telepathic-os-backup.json';
-      a.click();
-    }
-
-    // Web Speech API (en-IN supports English + Hinglish naturally)
-    let recognition = null;
-    let isRecording = false;
+    /* =========================================================================
+       VOICE RECOGNITION (ENGLISH + HINGLISH)
+    ========================================================================= */
+    let recognition = null, isRecording = false;
     function toggleVoice() {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition) {
-        return showToast('Voice recognition requires Chrome/Edge.');
-      }
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return showToast('Voice input requires Chrome or Edge.');
       if (!recognition) {
-        recognition = new SpeechRecognition();
-        recognition.continuous = false;
-        recognition.interimResults = true;
+        recognition = new SR();
         recognition.lang = 'en-IN';
+        recognition.interimResults = true;
         recognition.onresult = e => {
-          const transcript = Array.from(e.results).map(r => r[0].transcript).join('');
-          document.getElementById('thoughtInput').value = transcript;
-          parseThoughtLive();
+          document.getElementById('thoughtInput').value = Array.from(e.results).map(r => r[0].transcript).join('');
+          updateWhisper();
         };
         recognition.onend = () => {
           isRecording = false;
           document.getElementById('micBtn').classList.remove('recording');
-          document.getElementById('micBtn').textContent = 'Mic Speak';
+          document.getElementById('micBtn').textContent = 'Speak Thought';
+          if (document.getElementById('thoughtInput').value.trim()) runSixthSense();
         };
       }
       if (isRecording) {
@@ -1179,287 +1062,15 @@
       }
     }
 
-    /* =========================================================================
-       PLANT POLYGRAPH & BIO-SONIFICATION
-    ========================================================================= */
-    const plantBuffer = new Array(220).fill(512);
-    let plantBaseline = 512;
-    let plantTarget = 512;
-    let plantSerialConnected = false;
-    let plantAudioCtx = null, plantOsc = null, plantGain = null, plantAudioEnabled = false;
-
-    const PENTATONIC = [
-      { note: 'C4', freq: 261.63 }, { note: 'D4', freq: 293.66 },
-      { note: 'E4', freq: 329.63 }, { note: 'G4', freq: 392.00 },
-      { note: 'A4', freq: 440.00 }, { note: 'C5', freq: 523.25 },
-      { note: 'D5', freq: 587.33 }, { note: 'E5', freq: 659.25 }
-    ];
-
-    async function connectPlantSerial() {
-      if (!('serial' in navigator)) {
-        return showToast('Web Serial requires desktop Chrome/Edge. Using simulator!');
-      }
-      try {
-        const port = await navigator.serial.requestPort();
-        await port.open({ baudRate: 115200 });
-        plantSerialConnected = true;
-        document.getElementById('plantStatus').textContent = 'Live USB Leaf Sensor';
-        showToast('Connected to Plant Sensor!');
-        const decoder = new TextDecoderStream();
-        port.readable.pipeTo(decoder.writable);
-        const reader = decoder.readable.getReader();
-        let partial = '';
-        while (true) {
-          const { value, done } = await reader.read();
-          if (done) break;
-          partial += value;
-          const lines = partial.split('\n');
-          partial = lines.pop();
-          for (const line of lines) {
-            const num = parseFloat(line.trim());
-            if (!isNaN(num)) plantTarget = Math.max(0, Math.min(1023, num));
-          }
-        }
-      } catch (err) {
-        showToast('Serial connection cancelled.');
-      }
-    }
-
-    function triggerPlantStimulus(type) {
-      if (type === 'water') {
-        plantTarget = 740;
-        document.getElementById('plantState').textContent = 'Hydration Surge (+)';
-      } else if (type === 'touch') {
-        plantTarget = 660;
-        document.getElementById('plantState').textContent = 'Mechanoreceptor Touch';
-      } else if (type === 'approach') {
-        plantTarget = 595;
-        document.getElementById('plantState').textContent = 'Electrostatic Field Shift';
-      } else if (type === 'threat') {
-        plantTarget = 920;
-        document.getElementById('plantState').textContent = 'High-Amplitude Alarm!';
-      }
-      setTimeout(() => {
-        if (!plantSerialConnected) {
-          plantTarget = 512;
-          document.getElementById('plantState').textContent = 'Baseline Calm';
-        }
-      }, 2800);
-    }
-
-    function togglePlantAudio() {
-      if (!plantAudioEnabled) {
-        plantAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        plantOsc = plantAudioCtx.createOscillator();
-        plantGain = plantAudioCtx.createGain();
-        plantOsc.type = 'sine';
-        plantOsc.frequency.value = 261.63;
-        plantGain.gain.value = 0.08;
-        plantOsc.connect(plantGain);
-        plantGain.connect(plantAudioCtx.destination);
-        plantOsc.start();
-        plantAudioEnabled = true;
-        document.getElementById('plantAudioBtn').textContent = 'Mute Plant Synth';
-        showToast('Plant Bio-Sonification active.');
-      } else {
-        plantOsc.stop();
-        plantAudioCtx.close();
-        plantAudioEnabled = false;
-        document.getElementById('plantAudioBtn').textContent = 'Enable Plant Music Synth';
-      }
-    }
-
-    function stepPlantEngine() {
-      const current = plantBuffer[plantBuffer.length - 1];
-      const noise = plantSerialConnected ? 0 : (Math.random() - 0.5) * 8;
-      const next = current + (plantTarget - current) * 0.14 + noise;
-      plantBuffer.push(next);
-      plantBuffer.shift();
-
-      const deltaPct = (((next - plantBaseline) / plantBaseline) * 100).toFixed(1);
-      document.getElementById('plantVal').textContent = `${Math.round(next)} µS`;
-      document.getElementById('plantDelta').textContent = `${deltaPct >= 0 ? '+' : ''}${deltaPct}%`;
-
-      const noteIdx = Math.min(PENTATONIC.length - 1, Math.max(0, Math.floor((next / 1024) * PENTATONIC.length)));
-      const noteObj = PENTATONIC[noteIdx];
-      document.getElementById('plantNote').textContent = `${noteObj.note} (${Math.round(noteObj.freq)} Hz)`;
-
-      if (plantAudioEnabled && plantOsc && plantAudioCtx) {
-        plantOsc.frequency.setTargetAtTime(noteObj.freq, plantAudioCtx.currentTime, 0.12);
-      }
-
-      const canvas = document.getElementById('plantCanvas');
-      const ctx = canvas.getContext('2d');
-      const w = canvas.width = canvas.clientWidth;
-      const h = canvas.height = canvas.clientHeight;
-      ctx.clearRect(0, 0, w, h);
-
-      ctx.strokeStyle = '#131d31';
-      ctx.lineWidth = 1;
-      for (let y = 0; y < h; y += 40) {
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-      }
-
-      ctx.strokeStyle = next > 780 ? '#f43f5e' : '#10b981';
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      plantBuffer.forEach((v, i) => {
-        const x = (i / (plantBuffer.length - 1)) * w;
-        const y = h - ((v / 1024) * (h - 24) + 12);
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      });
-      ctx.stroke();
-    }
-
-    /* =========================================================================
-       BRAINWAVE EEG BCI
-    ========================================================================= */
-    let betaLevel = 48, alphaLevel = 52, focusHoldFrames = 0, eegPhase = 0;
-    let binauralEnabled = false, binCtx = null, binLeft = null, binRight = null;
-
-    function updateMentalSlider(val) {
-      betaLevel = parseInt(val, 10);
-      alphaLevel = 100 - betaLevel;
-      document.getElementById('alphaVal').textContent = `${alphaLevel}%`;
-      document.getElementById('betaVal').textContent = `${betaLevel}%`;
-
-      document.body.classList.remove('state-alpha', 'state-beta');
-      if (alphaLevel >= 65) {
-        document.body.classList.add('state-alpha');
-        document.getElementById('mentalState').textContent = 'Alpha Calm (8–12 Hz)';
-      } else if (betaLevel >= 75) {
-        document.body.classList.add('state-beta');
-        document.getElementById('mentalState').textContent = 'Hyper-Focus (13–30 Hz)';
-      } else {
-        document.getElementById('mentalState').textContent = 'Balanced Flow';
-      }
-
-      if (binauralEnabled && binRight && binCtx) {
-        const beatOffset = betaLevel >= 70 ? 18 : 10;
-        binRight.frequency.setTargetAtTime(200 + beatOffset, binCtx.currentTime, 0.2);
-      }
-    }
-
-    function setMentalPreset(val) {
-      document.getElementById('mentalSlider').value = val;
-      updateMentalSlider(val);
-    }
-
-    async function connectEEGBluetooth() {
-      if (!('bluetooth' in navigator)) {
-        return showToast('Web Bluetooth requires Chrome/Edge on HTTPS.');
-      }
-      try {
-        const device = await navigator.bluetooth.requestDevice({
-          acceptAllDevices: true,
-          optionalServices: ['6e400001-b5a3-f393-e0a9-e50e24dcca9e', 'heart_rate']
-        });
-        document.getElementById('eegStatus').textContent = device.name || 'BLE Connected';
-        showToast(`Paired with ${device.name || 'EEG Device'}`);
-      } catch (err) {
-        showToast('BLE pairing cancelled.');
-      }
-    }
-
-    function toggleBinauralAudio() {
-      if (!binauralEnabled) {
-        binCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const merger = binCtx.createChannelMerger(2);
-        const gain = binCtx.createGain();
-        gain.gain.value = 0.06;
-
-        binLeft = binCtx.createOscillator();
-        binRight = binCtx.createOscillator();
-        binLeft.frequency.value = 200;
-        binRight.frequency.value = betaLevel >= 70 ? 218 : 210;
-
-        binLeft.connect(merger, 0, 0);
-        binRight.connect(merger, 0, 1);
-        merger.connect(gain);
-        gain.connect(binCtx.destination);
-        binLeft.start();
-        binRight.start();
-        binauralEnabled = true;
-        document.getElementById('binauralBtn').textContent = 'Stop Binaural Audio';
-        showToast('Binaural audio active (best with earphones).');
-      } else {
-        binLeft.stop();
-        binRight.stop();
-        binCtx.close();
-        binauralEnabled = false;
-        document.getElementById('binauralBtn').textContent = 'Enable Binaural Audio';
-      }
-    }
-
-    function stepEEGEngine() {
-      if (betaLevel >= 80) {
-        focusHoldFrames = Math.min(90, focusHoldFrames + 1);
-        if (focusHoldFrames === 90) {
-          focusHoldFrames = 0;
-          showToast('Focus Lock Triggered! Opening Thought Stream.');
-          switchTab('thought');
-        }
-      } else {
-        focusHoldFrames = Math.max(0, focusHoldFrames - 2);
-      }
-      document.getElementById('focusLock').textContent = `${Math.round((focusHoldFrames / 90) * 100)}%`;
-
-      const canvas = document.getElementById('eegCanvas');
-      const ctx = canvas.getContext('2d');
-      const w = canvas.width = canvas.clientWidth;
-      const h = canvas.height = canvas.clientHeight;
-      ctx.clearRect(0, 0, w, h);
-
-      eegPhase += 0.08;
-
-      ctx.strokeStyle = '#10b981';
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      for (let x = 0; x < w; x += 4) {
-        const amp = (alphaLevel / 100) * (h * 0.34);
-        const y = h * 0.35 + Math.sin(x * 0.025 + eegPhase) * amp;
-        if (x === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-
-      ctx.strokeStyle = '#a855f7';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      for (let x = 0; x < w; x += 3) {
-        const amp = (betaLevel / 100) * (h * 0.32);
-        const y = h * 0.68 + Math.sin(x * 0.09 - eegPhase * 2.4) * amp;
-        if (x === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-    }
-
-    /* =========================================================================
-       UTILITIES & MAIN LOOP
-    ========================================================================= */
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, s => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[s]));
     }
 
-    function updateClock() {
-      document.getElementById('liveClock').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    }
-
-    function loop() {
-      stepPlantEngine();
-      stepEEGEngine();
-      requestAnimationFrame(loop);
-    }
-
-    updateClock();
-    setInterval(updateClock, 15000);
-    renderSixthSense();
-    renderThoughts();
-    requestAnimationFrame(loop);
+    updateEngineBadge();
+    renderContacts();
+    renderMemory();
   </script>
 </body>
 </html>
